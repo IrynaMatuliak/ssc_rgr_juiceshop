@@ -1,0 +1,41 @@
+name: ssc-rgr-juiceshop
+
+networks:
+  rgr13-net:
+    driver: bridge
+
+services:
+  juiceshop-vuln:
+    image: bkimminich/juice-shop:latest
+    container_name: js-vuln
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks:
+      - rgr13-net
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000',r=>process.exit(r.statusCode<500?0:1)).on('error',()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+    restart: "no"
+
+  juiceshop-fixed:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.fixed
+    image: ssc-rgr/juiceshop-fixed:latest
+    container_name: js-fixed
+    ports:
+      - "127.0.0.1:3001:3000"
+    environment:
+      - JWT_PRIVATE_KEY=${JWT_PRIVATE_KEY:-}
+      - HMAC_SECRET=${HMAC_SECRET:-}
+      - PASSWORD_PEPPER=${PASSWORD_PEPPER:-}
+    networks:
+      - rgr13-net
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000',r=>process.exit(r.statusCode<500?0:1)).on('error',()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+    restart: "no"
