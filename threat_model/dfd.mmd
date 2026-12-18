@@ -1,0 +1,53 @@
+---
+config:
+  layout: elk
+  flowchart:
+    curve: linear
+  elk:
+    mergeEdges: false
+    nodePlacementStrategy: BRANDES_KOEPF
+  themeVariables:
+    fontFamily: "Segoe UI, Arial, sans-serif"
+    fontSize: "15px"
+---
+flowchart LR
+    user(["Користувач"])
+    atk(["Зловмисник"])
+
+    subgraph MD1["Межа довіри: ізольований стенд — Docker, лише 127.0.0.1"]
+      direction LR
+      subgraph MD2["Межа довіри: контейнер застосунку — Node.js / Express"]
+        direction LR
+        api["Вебсервер<br/>Express REST API"]
+        logic["Сервіс автентифікації та криптографії<br/>JWT · хешування · HMAC"]
+        files["Віддача файлів<br/>/ftp · /encryptionkeys"]
+        db[("База даних<br/>SQLite / Sequelize")]
+        keys[("Каталог ключів<br/>encryptionkeys/")]
+      end
+    end
+
+    user -- "HTTPS запит" --> api
+    api -- "відповідь" --> user
+    api -- "маршрутизація" --> logic
+    logic -- "SQL: хеш пароля / токен" --> db
+    db -- "дані користувача" --> logic
+    logic -- "запит файлу ключа" --> files
+    keys -- "файл ключа" --> files
+    files -- "віддача файлів" --> api
+
+    atk -. "витік RSA-ключа через /encryptionkeys (T-02)" .-> files
+    atk -. "підроблений JWT з роллю admin (T-03)" .-> api
+
+    classDef entity fill:#ECECEC,stroke:#555555,stroke-width:1px,color:#111111;
+    classDef attacker fill:#FBE3E3,stroke:#C0392B,stroke-width:1px,color:#111111;
+    classDef proc fill:#E8E8FB,stroke:#5B5BD6,stroke-width:1px,color:#111111;
+    classDef store fill:#DDE9FB,stroke:#3B6FB0,stroke-width:1px,color:#111111;
+    class user entity;
+    class atk attacker;
+    class api,logic,files proc;
+    class db,keys store;
+
+    style MD1 fill:#FFFDF2,stroke:#C9A227,stroke-width:1.5px;
+    style MD2 fill:#FFF7DE,stroke:#C9A227,stroke-width:1.5px;
+
+    linkStyle 8,9 stroke:#C0392B,stroke-width:2px;

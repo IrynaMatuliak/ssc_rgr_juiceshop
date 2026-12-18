@@ -1,0 +1,33 @@
+Розрахунок базових оцінок CVSS v3.1 — варіант 13 (OWASP Juice Shop)
+Джерело векторів: threat_model/threats.json
+Формула: CVSS v3.1 Base Score (FIRST.org)
+======================================================================
+№     Вектор CVSS                                     Оцінка  Рівень
+----------------------------------------------------------------------
+T-01  AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N             7.5     високий
+T-02  AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N             7.5     високий
+T-03  AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N             10.0    критичний
+T-04  AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:N             8.2     високий
+T-05  AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N             7.1     високий
+T-06  AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N             4.3     середній
+T-07  AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N             8.2     високий
+T-08  AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N             7.1     високий
+T-09  AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:N             8.2     високий
+T-10  AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N             8.1     високий
+T-11  AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N             7.5     високий
+T-12  AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N             5.9     середній
+T-13  AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N             5.4     середній
+T-14  AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N             4.8     середній
+T-15  AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H             7.5     високий
+T-16  AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N             6.5     середній
+T-17  AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N             8.2     високий
+T-18  AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:H/A:L             7.0     високий
+T-19  AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N             4.3     середній
+T-20  AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:H/A:N             6.5     середній
+----------------------------------------------------------------------
+Усього загроз: 20
+  критичних (>=9.0): 1
+  високих  (7.0-8.9): 12
+  середніх (4.0-6.9): 7
+  низьких  (<4.0):    0
+======================================================================

@@ -1,0 +1,286 @@
+{
+  "variant": 13,
+  "target": "OWASP Juice Shop",
+  "profile": "cryptographic failures (OWASP A02)",
+  "note": "Модель загроз (аналіз). CVSS-оцінки отримано калькулятором cvss.py.",
+  "assets": [
+    {
+      "id": "A1",
+      "name": "Паролі користувачів",
+      "type": "дані",
+      "C": "В",
+      "I": "В",
+      "A": "С"
+    },
+    {
+      "id": "A2",
+      "name": "Приватний RSA-ключ (підпис JWT)",
+      "type": "секрет",
+      "C": "В",
+      "I": "В",
+      "A": "В"
+    },
+    {
+      "id": "A3",
+      "name": "JWT-токен сесії",
+      "type": "секрет",
+      "C": "В",
+      "I": "В",
+      "A": "С"
+    },
+    {
+      "id": "A4",
+      "name": "HMAC-секрет (секретні питання)",
+      "type": "секрет",
+      "C": "В",
+      "I": "В",
+      "A": "С"
+    },
+    {
+      "id": "A5",
+      "name": "Облікові записи й ролі",
+      "type": "дані",
+      "C": "В",
+      "I": "В",
+      "A": "С"
+    },
+    {
+      "id": "A6",
+      "name": "Купони знижок",
+      "type": "дані",
+      "C": "Н",
+      "I": "В",
+      "A": "Н"
+    },
+    {
+      "id": "A7",
+      "name": "Службові файли ключів (encryptionkeys/)",
+      "type": "сховище",
+      "C": "В",
+      "I": "С",
+      "A": "С"
+    }
+  ],
+  "threats": [
+    {
+      "id": "T-01",
+      "loc": "hash паролів",
+      "stride": "I",
+      "desc": "MD5 без солі: підбір паролів із витоку БД",
+      "prop": "Конфіденційність",
+      "vec": "AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "prob": "В",
+      "impact": "В",
+      "cwe": "CWE-327/916"
+    },
+    {
+      "id": "T-02",
+      "loc": "/encryptionkeys",
+      "stride": "I",
+      "desc": "Витік приватного RSA-ключа через HTTP",
+      "prop": "Конфіденційність",
+      "vec": "AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "prob": "В",
+      "impact": "В",
+      "cwe": "CWE-200/321"
+    },
+    {
+      "id": "T-03",
+      "loc": "JWT",
+      "stride": "S",
+      "desc": "Підробка токена, доступ як admin",
+      "prop": "Автентичність",
+      "vec": "AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N",
+      "prob": "С",
+      "impact": "В",
+      "cwe": "CWE-347"
+    },
+    {
+      "id": "T-04",
+      "loc": "JWT",
+      "stride": "T",
+      "desc": "Зміна payload без валідного підпису",
+      "prop": "Цілісність",
+      "vec": "AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:N",
+      "prob": "С",
+      "impact": "В",
+      "cwe": "CWE-347"
+    },
+    {
+      "id": "T-05",
+      "loc": "hmac() секрет",
+      "stride": "I",
+      "desc": "Захардкоджений секрет HMAC (секретні питання) -> обхід відновлення пароля",
+      "prop": "Конфіденційність",
+      "vec": "AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N",
+      "prob": "С",
+      "impact": "В",
+      "cwe": "CWE-798"
+    },
+    {
+      "id": "T-06",
+      "loc": "купон",
+      "stride": "T",
+      "desc": "Підробка купона (z85 зворотний)",
+      "prop": "Цілісність",
+      "vec": "AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+      "prob": "В",
+      "impact": "Н",
+      "cwe": "CWE-330"
+    },
+    {
+      "id": "T-07",
+      "loc": "Express API (login)",
+      "stride": "S",
+      "desc": "Вхід під чужим акаунтом через слабкий хеш",
+      "prop": "Автентичність",
+      "vec": "AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N",
+      "prob": "С",
+      "impact": "В",
+      "cwe": "CWE-287"
+    },
+    {
+      "id": "T-08",
+      "loc": "deluxeToken",
+      "stride": "I",
+      "desc": "Приватний ключ використано як ключ HMAC (key reuse)",
+      "prop": "Конфіденційність",
+      "vec": "AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N",
+      "prob": "Н",
+      "impact": "В",
+      "cwe": "CWE-323"
+    },
+    {
+      "id": "T-09",
+      "loc": "verify (JWT)",
+      "stride": "T",
+      "desc": "Перевірка підпису без контролю алгоритму (alg confusion)",
+      "prop": "Цілісність",
+      "vec": "AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:N",
+      "prob": "С",
+      "impact": "В",
+      "cwe": "CWE-347"
+    },
+    {
+      "id": "T-10",
+      "loc": "ролі",
+      "stride": "E",
+      "desc": "Підвищення привілеїв підробленим токеном",
+      "prop": "Авторизація",
+      "vec": "AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+      "prob": "С",
+      "impact": "В",
+      "cwe": "CWE-269"
+    },
+    {
+      "id": "T-11",
+      "loc": "/ftp",
+      "stride": "I",
+      "desc": "Перегляд каталогу й витік службових файлів",
+      "prop": "Конфіденційність",
+      "vec": "AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "prob": "С",
+      "impact": "В",
+      "cwe": "CWE-548"
+    },
+    {
+      "id": "T-12",
+      "loc": "announcement (RSA)",
+      "stride": "I",
+      "desc": "Textbook RSA без padding, розшифрування перебором",
+      "prop": "Конфіденційність",
+      "vec": "AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "prob": "Н",
+      "impact": "В",
+      "cwe": "CWE-326/327"
+    },
+    {
+      "id": "T-13",
+      "loc": "cookie token",
+      "stride": "I",
+      "desc": "Cookie сесії без атрибутів HttpOnly/SameSite",
+      "prop": "Конфіденційність",
+      "vec": "AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+      "prob": "С",
+      "impact": "С",
+      "cwe": "CWE-1004/614"
+    },
+    {
+      "id": "T-14",
+      "loc": "JWT (lifecycle)",
+      "stride": "S",
+      "desc": "Повторне використання токена без належного знищення",
+      "prop": "Автентичність",
+      "vec": "AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "prob": "Н",
+      "impact": "С",
+      "cwe": "CWE-613"
+    },
+    {
+      "id": "T-15",
+      "loc": "Express API",
+      "stride": "D",
+      "desc": "Відмова через необмежену частоту запитів",
+      "prop": "Доступність",
+      "vec": "AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "prob": "С",
+      "impact": "В",
+      "cwe": "CWE-770"
+    },
+    {
+      "id": "T-16",
+      "loc": "SQLite",
+      "stride": "T",
+      "desc": "Зміна даних замовлень без контролю цілісності",
+      "prop": "Цілісність",
+      "vec": "AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N",
+      "prob": "С",
+      "impact": "С",
+      "cwe": "CWE-89"
+    },
+    {
+      "id": "T-17",
+      "loc": "SQLite",
+      "stride": "I",
+      "desc": "Витік хешів паролів через SQL-ін'єкцію",
+      "prop": "Конфіденційність",
+      "vec": "AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N",
+      "prob": "С",
+      "impact": "В",
+      "cwe": "CWE-89/200"
+    },
+    {
+      "id": "T-18",
+      "loc": "npm залежності",
+      "stride": "T",
+      "desc": "Вразливі транзитивні пакети (ланцюг постачання)",
+      "prop": "Цілісність",
+      "vec": "AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:H/A:L",
+      "prob": "С",
+      "impact": "С",
+      "cwe": "CWE-1104"
+    },
+    {
+      "id": "T-19",
+      "loc": "Express API",
+      "stride": "R",
+      "desc": "Відсутнє журналювання безпекових подій",
+      "prop": "Невідмовність",
+      "vec": "AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+      "prob": "С",
+      "impact": "Н",
+      "cwe": "CWE-778"
+    },
+    {
+      "id": "T-20",
+      "loc": "RSA-ключ 1024 біт",
+      "stride": "T",
+      "desc": "Приватний RSA-ключ підпису JWT має недостатню довжину (1024 біт), нижчу за сучасну рекомендацію ≥2048 біт, що послаблює стійкість підпису токенів",
+      "prop": "Цілісність",
+      "vec": "AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:H/A:N",
+      "prob": "Н",
+      "impact": "В",
+      "cwe": "CWE-326"
+    }
+  ]
+}
