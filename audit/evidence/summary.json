@@ -1,0 +1,51 @@
+[
+  {
+    "id": "F1_MD5",
+    "name": "Слабке хешування паролів MD5",
+    "cwe": "CWE-327/916",
+    "confirmed_vulnerable": true,
+    "blocked_on_fixed": null
+  },
+  {
+    "id": "F2_KEY_LEAK",
+    "name": "Витік службових файлів через /encryptionkeys",
+    "cwe": "CWE-200",
+    "confirmed_vulnerable": true,
+    "blocked_on_fixed": null
+  },
+  {
+    "id": "F3_HMAC",
+    "name": "Захардкоджений секрет HMAC",
+    "cwe": "CWE-798",
+    "confirmed_vulnerable": true,
+    "blocked_on_fixed": null
+  },
+  {
+    "id": "F4_JWT",
+    "name": "Підробка JWT з роллю admin",
+    "cwe": "CWE-347",
+    "confirmed_vulnerable": true,
+    "blocked_on_fixed": null
+  },
+  {
+    "id": "F5_COUPON",
+    "name": "Підробка купона знижки",
+    "cwe": "CWE-330",
+    "confirmed_vulnerable": true,
+    "blocked_on_fixed": null
+  },
+  {
+    "id": "F6_KEYREUSE",
+    "name": "Повторне використання ключа у deluxeToken",
+    "cwe": "CWE-323",
+    "confirmed_vulnerable": true,
+    "blocked_on_fixed": null
+  },
+  {
+    "id": "F7_ALG",
+    "name": "Перевірка JWT без контролю алгоритму",
+    "cwe": "CWE-347",
+    "confirmed_vulnerable": true,
+    "blocked_on_fixed": null
+  }
+]

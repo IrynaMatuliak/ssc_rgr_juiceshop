@@ -3,3 +3,4 @@ node_modules/
 _work/
 *.log
 .env
+audit/evidence/_*.txt
