@@ -1,0 +1,59 @@
+rules:
+  - id: rgr13-md5-password-hash
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: >-
+      MD5 непридатний для хешування паролів: швидкий, без солі, можливі
+      райдужні таблиці (CWE-327, CWE-916).
+    metadata: {cwe: "CWE-327: Use of a Broken or Risky Cryptographic Algorithm", profile: rgr13}
+    patterns:
+      - pattern: crypto.createHash("md5")
+
+  - id: rgr13-hardcoded-private-key
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: >-
+      Приватний ключ заданий у коді: поширюється з репозиторієм, дозволяє
+      підробку токенів (CWE-321, CWE-798).
+    metadata: {cwe: "CWE-321: Use of Hard-coded Cryptographic Key", profile: rgr13}
+    patterns:
+      - pattern-regex: -----BEGIN (RSA )?PRIVATE KEY-----
+
+  - id: rgr13-hardcoded-hmac-secret
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: >-
+      Секрет HMAC заданий рядковим літералом: знаючи його, зловмисник підробить
+      токен (CWE-798).
+    metadata: {cwe: "CWE-798: Use of Hard-coded Credentials", profile: rgr13}
+    patterns:
+      - pattern: crypto.createHmac("sha256", "...")
+
+  - id: rgr13-reversible-coupon-encoding
+    languages: [typescript, javascript]
+    severity: WARNING
+    message: >-
+      Купон формується зворотним кодуванням (z85), а не підписом: будь-хто
+      підробить купон (CWE-330).
+    metadata: {cwe: "CWE-330: Use of Insufficiently Random Values", profile: rgr13}
+    patterns:
+      - pattern: z85.encode(...)
+  - id: rgr13-serve-nonpublic-key
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: >-
+      Ендпоінт віддає файли з encryptionkeys/ без фільтра за розширенням:
+      можливий витік приватних ключів (CWE-200).
+    metadata: {cwe: "CWE-200: Exposure of Sensitive Information", profile: rgr13}
+    patterns:
+      - pattern: res.sendFile(path.resolve("encryptionkeys/", ...))
+
+  - id: rgr13-weak-jwt-verify
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: >-
+      Перевірка JWT без контролю алгоритму (jws.verify з обходом типів):
+      ризик підміни алгоритму (CWE-347).
+    metadata: {cwe: "CWE-347: Improper Verification of Cryptographic Signature", profile: rgr13}
+    patterns:
+      - pattern: (jws.verify as any)(...)
