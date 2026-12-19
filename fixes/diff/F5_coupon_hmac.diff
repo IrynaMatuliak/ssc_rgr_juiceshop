@@ -1,0 +1,9 @@
+--- a/original/lib/insecurity.ts
++++ b/overlay/lib/insecurity.ts
+@@
+-export const generateCoupon = (discount, date=new Date()) => z85.encode(utils.toMMMYY(date)+'-'+discount)
++export const generateCoupon = (discount, date=new Date()) => {
++  const payload = utils.toMMMYY(date)+'-'+discount
++  const sig = crypto.createHmac('sha256', HMAC_SECRET).update(payload).digest('hex').slice(0,10)
++  return Buffer.from(payload+'|'+sig).toString('base64')
++}

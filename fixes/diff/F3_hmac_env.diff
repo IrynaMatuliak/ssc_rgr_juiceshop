@@ -1,0 +1,6 @@
+--- a/original/lib/insecurity.ts
++++ b/overlay/lib/insecurity.ts
+@@
+-export const hmac = (d) => crypto.createHmac('sha256', 'pa4qacea4VK9t9nGv7yZtwmj').update(d).digest('hex')
++const HMAC_SECRET = process.env.HMAC_SECRET ?? crypto.randomBytes(32).toString('hex')
++export const hmac = (d) => crypto.createHmac('sha256', HMAC_SECRET).update(d).digest('hex')

@@ -4,3 +4,6 @@ _work/
 *.log
 .env
 audit/evidence/_*.txt
+__pycache__/
+*.pyc
+.pytest_cache/

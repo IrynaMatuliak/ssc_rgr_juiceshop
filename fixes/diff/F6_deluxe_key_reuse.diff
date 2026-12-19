@@ -1,0 +1,10 @@
+--- a/original/lib/insecurity.ts
++++ b/overlay/lib/insecurity.ts
+@@ deluxeToken (CWE-323: повторне використання ключа)
+-export const deluxeToken = (email) => {
+-  const h = crypto.createHmac('sha256', privateKey)   // приватний RSA-ключ як ключ HMAC
+-  return h.update(email + roles.deluxe).digest('hex')
+-}
++export const deluxeToken = (email) =>
++  crypto.createHmac('sha256', HMAC_SECRET)            // окремий секрет, не приватний ключ
++    .update(email + roles.deluxe).digest('hex')

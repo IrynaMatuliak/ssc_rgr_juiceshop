@@ -1,0 +1,9 @@
+{
+  "name": "rgr13-fixed-crypto",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Ізольований виправлений криптомодуль РГР-13 для регресійних тестів",
+  "dependencies": {
+    "jsonwebtoken": "^9.0.2"
+  }
+}

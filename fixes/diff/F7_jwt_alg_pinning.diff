@@ -1,0 +1,9 @@
+--- a/original/lib/insecurity.ts
++++ b/overlay/lib/insecurity.ts
+@@ verify (CWE-347: перевірка підпису без контролю алгоритму)
+-export const verify = (token) => token ? jws.verify(token, publicKey) : false
++export const verify = (token) => {
++  if (!token) return false
++  try { jwt.verify(token, publicKey, { algorithms: ['RS256'] }); return true }  // лише RS256
++  catch { return false }
++}

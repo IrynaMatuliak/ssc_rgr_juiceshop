@@ -1,0 +1,22 @@
+--- original/lib/insecurity.ts
++++ overlay/lib/insecurity.ts
+@@ F1: слабке хешування паролів (CWE-327, CWE-916) @@
+-export const hash = (data: string) => crypto.createHash('md5').update(data).digest('hex')
++const PEPPER = process.env.PASSWORD_PEPPER ?? ''
++const SCRYPT = { N: 16384, r: 8, p: 1, keylen: 32 }
++
++export const hashPassword = (password: string): string => {
++  const salt = crypto.randomBytes(16)
++  const pre = crypto.createHmac('sha256', PEPPER).update(password).digest()
++  const dk = crypto.scryptSync(pre, salt, SCRYPT.keylen, { N: SCRYPT.N, r: SCRYPT.r, p: SCRYPT.p })
++  return 'scrypt$' + salt.toString('hex') + '$' + dk.toString('hex')
++}
++
++export const comparePassword = (password: string, stored: string): boolean => {
++  const [tag, saltHex, hashHex] = String(stored).split('$')
++  if (tag !== 'scrypt') return false
++  const pre = crypto.createHmac('sha256', PEPPER).update(password).digest()
++  const dk = crypto.scryptSync(pre, Buffer.from(saltHex, 'hex'), hashHex.length / 2,
++                               { N: SCRYPT.N, r: SCRYPT.r, p: SCRYPT.p })
++  return crypto.timingSafeEqual(Buffer.from(hashHex, 'hex'), dk)
++}

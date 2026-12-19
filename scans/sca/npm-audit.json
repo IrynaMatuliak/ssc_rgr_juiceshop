@@ -8,9 +8,7 @@
       "via": [
         "@ai-sdk/provider-utils"
       ],
-      "effects": [
-        "ai"
-      ],
+      "effects": [],
       "range": "2.0.122 - 2.0.192 || 3.0.160 - 3.0.173",
       "nodes": [
         "node_modules/@ai-sdk/gateway"
@@ -240,9 +238,7 @@
         "@typescript-eslint/type-utils",
         "@typescript-eslint/utils"
       ],
-      "effects": [
-        "typescript-eslint"
-      ],
+      "effects": [],
       "range": "6.16.0 - 8.72.2",
       "nodes": [
         "node_modules/@typescript-eslint/eslint-plugin"
@@ -309,8 +305,6 @@
         "@typescript-eslint/typescript-estree"
       ],
       "effects": [
-        "@typescript-eslint/eslint-plugin",
-        "@typescript-eslint/type-utils",
         "typescript-eslint"
       ],
       "range": "6.16.0 - 8.72.2",
@@ -870,15 +864,11 @@
         "ws"
       ],
       "effects": [],
-      "range": ">=6.0.0-beta.1",
+      "range": "6.0.0-beta.1 - 6.17.0",
       "nodes": [
         "node_modules/ethers"
       ],
-      "fixAvailable": {
-        "name": "ethers",
-        "version": "5.8.0",
-        "isSemVerMajor": true
-      }
+      "fixAvailable": true
     },
     "express-jwt": {
       "name": "express-jwt",
@@ -3567,8 +3557,8 @@
         "node_modules/uuid"
       ],
       "fixAvailable": {
-        "name": "nyc",
-        "version": "3.1.0",
+        "name": "sequelize",
+        "version": "3.30.0",
         "isSemVerMajor": true
       }
     },
@@ -3623,11 +3613,7 @@
         "node_modules/chrome-remote-interface/node_modules/ws",
         "node_modules/ws"
       ],
-      "fixAvailable": {
-        "name": "ethers",
-        "version": "5.8.0",
-        "isSemVerMajor": true
-      }
+      "fixAvailable": true
     },
     "zod": {
       "name": "zod",

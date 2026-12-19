@@ -1,0 +1,12 @@
+--- a/original/lib/insecurity.ts
++++ b/overlay/lib/insecurity.ts
+@@
+-const privateKey = '-----BEGIN RSA PRIVATE KEY-----\r\nMIICXAIBAA...'
++const privateKey = process.env.JWT_PRIVATE_KEY ?? fs.readFileSync('encryptionkeys/jwt.key','utf8')
++export const getPrivateKey = () => privateKey
+--- a/original/routes/keyServer.ts
++++ b/overlay/routes/keyServer.ts
+@@
+-    if (!file.includes('/')) { res.sendFile(path.resolve('encryptionkeys/', file)) }
++    if (!file.endsWith('.pub')) { res.status(403); next(new Error('Only .pub')); return }
++    res.sendFile(path.resolve('encryptionkeys/', file))
