@@ -8,3 +8,7 @@ audit/evidence/_*.txt
 __pycache__/
 *.pyc
 .pytest_cache/
+deploy/secrets/
+deploy/.env
+encryptionkeys/jwt.key
+*.key

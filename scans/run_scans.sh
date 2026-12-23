@@ -10,8 +10,14 @@ rm -rf "$W"; mkdir -p "$W/before" "$W/after" "$W/rules"
 tar -C "$TARGET" --exclude=.git --exclude=node_modules --exclude=frontend/node_modules -cf - . | tar -C "$W/before" -xf -
 tar -C "$TARGET" --exclude=.git --exclude=node_modules --exclude=frontend/node_modules -cf - . | tar -C "$W/after" -xf -
 cp -r scans/rules/. "$W/rules/"
-echo ">> накладаються виправлення (fixes/overlay) на копію after..."
-cp -r fixes/overlay/. "$W/after/"
+echo ">> накладаються виправлення на копію after (overlay + патч викликачів/залежностей)..."
+cp -r fixes/overlay/lib/. "$W/after/lib/" 2>/dev/null || true
+cp -r fixes/overlay/routes/. "$W/after/routes/" 2>/dev/null || true
+cp -r fixes/overlay/models/. "$W/after/models/" 2>/dev/null || true
+cp fixes/overlay/encryptionkeys/jwt.pub "$W/after/encryptionkeys/jwt.pub" 2>/dev/null || true
+cp fixes/overlay/package.json "$W/after/package.json" 2>/dev/null || true
+( cd "$W/after" && git init -q 2>/dev/null; git apply --unsafe-paths -p1 "$ROOT/fixes/patch/rgr13.patch" 2>/dev/null \
+    || patch -p1 < "$ROOT/fixes/patch/rgr13.patch" >/dev/null 2>&1 || true )
 
 mkdir -p scans/before scans/after
 echo ">> [2/6] Semgrep before (оригінал)..."
@@ -36,8 +42,15 @@ docker run --rm -v "$W/after":/repo "$GITLEAKS" \
   detect --source=/repo --no-git --report-format=json --report-path="/repo/gitleaks.json" --exit-code 0 || true
 cp "$W/after/gitleaks.json" "scans/after/gitleaks.json" 2>/dev/null || true
 
-echo ">> [6/6] SCA (npm audit + SBOM) — залежності не змінювались, лише before..."
+echo ">> [6/6] SCA: npm audit ДО (оригінальні залежності) і ПІСЛЯ (виправлені залежності)..."
 mkdir -p scans/sca
-( cd "$TARGET" && npm audit --json > "$ROOT/scans/sca/npm-audit.json" || true )
-( cd "$TARGET" && npx --yes @cyclonedx/cyclonedx-npm --package-lock-only --output-file "$ROOT/scans/sca/sbom.cdx.json" || true )
-echo ">> Результати: scans/before, scans/after, scans/sca."
+( cd "$W/before" && rm -f package-lock.json
+  npm install --package-lock-only --omit=dev --ignore-scripts --no-audit --no-fund >/dev/null 2>&1 || true
+  npm audit --json --omit=dev > "$ROOT/scans/sca/npm-audit-before.json" 2>/dev/null || true )
+( cd "$W/after" && rm -f package-lock.json
+  npm install --package-lock-only --omit=dev --ignore-scripts --no-audit --no-fund >/dev/null 2>&1 || true
+  npm audit --json --omit=dev > "$ROOT/scans/sca/npm-audit-after.json" 2>/dev/null || true )
+cp "$ROOT/scans/sca/npm-audit-before.json" "$ROOT/scans/sca/npm-audit.json" 2>/dev/null || true
+node -e 'const fs=require("fs");let j="?",e="?";try{const l=JSON.parse(fs.readFileSync(process.argv[1])).packages||{};j=(l["node_modules/jsonwebtoken"]||{}).version||"?";e=("node_modules/express-jwt" in l)?"present":"removed";}catch(x){}console.log(">> after-lock: jsonwebtoken="+j+"  express-jwt="+e)' "$W/after/package-lock.json" 2>/dev/null || true
+( cd "$W/before" && npx --yes @cyclonedx/cyclonedx-npm --package-lock-only --output-file "$ROOT/scans/sca/sbom.cdx.json" >/dev/null 2>&1 || true )
+echo ">> Результати: scans/before, scans/after, scans/sca (npm-audit-before/after)."

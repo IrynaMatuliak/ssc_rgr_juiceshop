@@ -1,0 +1,124 @@
+--- a/models/user.ts	2026-12-23 13:26:30.944830834 +0200
++++ b/models/user.ts	2026-12-23 13:28:36.073871859 +0200
+@@ -74,7 +74,7 @@
+       password: {
+         type: DataTypes.STRING,
+         set (clearTextPassword) {
+-          this.setDataValue('password', security.hash(clearTextPassword)) // vuln-code-snippet vuln-line weakPasswordChallenge
++          this.setDataValue('password', security.hashPassword(clearTextPassword)) // [РГР-13 FIX F1] scrypt+сіль замість md5
+         }
+       }, // vuln-code-snippet end weakPasswordChallenge
+       role: {
+--- a/routes/login.ts	2026-12-23 13:26:30.953476995 +0200
++++ b/routes/login.ts	2026-12-23 13:28:36.075853874 +0200
+@@ -33,10 +33,11 @@
+ 
+   return (req: Request, res: Response, next: NextFunction) => {
+     verifyPreLoginChallenges(req) // vuln-code-snippet hide-line
+-    models.sequelize.query(`SELECT * FROM Users WHERE email = '${req.body.email || ''}' AND password = '${security.hash(req.body.password || '')}' AND deletedAt IS NULL`, { model: UserModel, plain: true }) // vuln-code-snippet vuln-line loginAdminChallenge loginBenderChallenge loginJimChallenge
++    models.sequelize.query(`SELECT * FROM Users WHERE email = '${req.body.email || ''}' AND deletedAt IS NULL`, { model: UserModel, plain: true }) // [РГР-13 FIX F1] пароль звіряється через comparePassword(), не рівністю md5 у SQL
+       .then((authenticatedUser: { data: User }) => { // vuln-code-snippet neutral-line loginAdminChallenge loginBenderChallenge loginJimChallenge
+         const user = utils.queryResultToJson(authenticatedUser)
+-        if (user.data?.id && user.data.totpSecret !== '') {
++        const passwordMatches = user.data?.id ? security.comparePassword(req.body.password || '', user.data.password) : false
++        if (user.data?.id && passwordMatches && user.data.totpSecret !== '') {
+           res.status(401).json({
+             status: 'totp_token_required',
+             data: {
+@@ -46,7 +47,7 @@
+               })
+             }
+           })
+-        } else if (user.data?.id) {
++        } else if (user.data?.id && passwordMatches) {
+           afterLogin(user, res, next)
+         } else {
+           res.status(401).send(res.__('Invalid email or password.'))
+--- a/routes/changePassword.ts	2026-12-23 13:26:30.961688058 +0200
++++ b/routes/changePassword.ts	2026-12-23 13:28:36.076519713 +0200
+@@ -25,13 +25,13 @@
+       const token = headers.authorization ? headers.authorization.substr('Bearer='.length) : null
+       const loggedInUser = security.authenticatedUsers.get(token)
+       if (loggedInUser) {
+-        if (currentPassword && security.hash(currentPassword) !== loggedInUser.data.password) {
++        if (currentPassword && !security.comparePassword(String(currentPassword), loggedInUser.data.password)) { // [РГР-13 FIX F1]
+           res.status(401).send(res.__('Current password is not correct.'))
+         } else {
+           UserModel.findByPk(loggedInUser.data.id).then((user: UserModel | null) => {
+             if (user) {
+               user.update({ password: newPasswordInString }).then((user: UserModel) => {
+-                challengeUtils.solveIf(challenges.changePasswordBenderChallenge, () => { return user.id === 3 && !currentPassword && user.password === security.hash('slurmCl4ssic') })
++                challengeUtils.solveIf(challenges.changePasswordBenderChallenge, () => { return user.id === 3 && !currentPassword && security.comparePassword('slurmCl4ssic', user.password) })
+                 res.json({ user })
+               }).catch((error: Error) => {
+                 next(error)
+--- a/routes/2fa.ts	2026-12-23 13:26:30.970407235 +0200
++++ b/routes/2fa.ts	2026-12-23 13:28:36.076786940 +0200
+@@ -110,7 +110,7 @@
+ 
+     const { password, setupToken, initialToken } = req.body
+ 
+-    if (user.password !== security.hash(password)) {
++    if (!security.comparePassword(password, user.password)) { // [РГР-13 FIX F1]
+       throw new Error('Password doesnt match stored password')
+     }
+ 
+@@ -155,7 +155,7 @@
+ 
+     const { password } = req.body
+ 
+-    if (user.password !== security.hash(password)) {
++    if (!security.comparePassword(password, user.password)) { // [РГР-13 FIX F1]
+       throw new Error('Password doesnt match stored password')
+     }
+ 
+--- a/routes/verify.ts	2026-12-23 13:26:30.978131426 +0200
++++ b/routes/verify.ts	2026-12-23 13:28:36.077060330 +0200
+@@ -101,7 +101,7 @@
+   const token = utils.jwtFrom(req)
+   if (token) {
+     const decoded = jws.decode(token) ? jwt.decode(token) : null
+-    jwt.verify(token, security.publicKey, (err: VerifyErrors | null, verified: JwtPayload) => {
++    jwt.verify(token, security.publicKey, { algorithms: ['RS256'] }, (err: VerifyErrors | null, verified: JwtPayload) => { // [РГР-13 FIX F7]
+       if (err === null) {
+         challengeUtils.solveIf(challenge, () => { return hasAlgorithm(token, algorithm) && hasEmail(decoded, email) })
+       }
+--- a/routes/chatbot.ts	2026-12-23 13:26:30.986580014 +0200
++++ b/routes/chatbot.ts	2026-12-23 13:28:36.077320060 +0200
+@@ -157,7 +157,7 @@
+     const token = req.cookies.token || utils.jwtFrom(req)
+     if (token) {
+       const user: User = await new Promise((resolve, reject) => {
+-        jwt.verify(token, security.publicKey, (err: VerifyErrors | null, decoded: JwtPayload) => {
++        jwt.verify(token, security.publicKey, { algorithms: ['RS256'] }, (err: VerifyErrors | null, decoded: JwtPayload) => { // [РГР-13 FIX F7]
+           if (err !== null) {
+             res.status(401).json({
+               error: 'Unauthenticated user'
+@@ -218,7 +218,7 @@
+     }
+ 
+     const user: User = await new Promise((resolve, reject) => {
+-      jwt.verify(token, security.publicKey, (err: VerifyErrors | null, decoded: JwtPayload) => {
++      jwt.verify(token, security.publicKey, { algorithms: ['RS256'] }, (err: VerifyErrors | null, decoded: JwtPayload) => { // [РГР-13 FIX F7]
+         if (err !== null) {
+           res.status(401).json({
+             error: 'Unauthenticated user'
+--- a/package.json	2026-12-23 13:26:30.996085121 +0200
++++ b/package.json	2026-12-23 13:28:36.078144466 +0200
+@@ -123,7 +123,6 @@
+     "exif": "^0.6.0",
+     "express": "^4.17.1",
+     "express-ipfilter": "^1.2.0",
+-    "express-jwt": "0.1.3",
+     "express-rate-limit": "^5.3.0",
+     "express-robots-txt": "^0.4.1",
+     "express-security.txt": "^2.0.0",
+@@ -149,7 +148,7 @@
+     "is-heroku": "^2.0.0",
+     "is-windows": "^1.0.2",
+     "js-yaml": "^3.14.0",
+-    "jsonwebtoken": "0.4.0",
++    "jsonwebtoken": "^9.0.2",
+     "jssha": "^3.1.1",
+     "juicy-chat-bot": "~0.6.6",
+     "libxmljs2": "^0.31.0",

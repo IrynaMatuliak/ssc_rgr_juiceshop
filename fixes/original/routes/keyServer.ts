@@ -1,12 +1,17 @@
-/* OWASP Juice Shop — routes/keyServer.ts (ОРИГІНАЛ, вразлива версія).
- * [F2] CWE-200 — віддає будь-який файл з encryptionkeys/, зокрема службові ключі. */
-import path from 'node:path'
-import { type Request, type Response, type NextFunction } from 'express'
-export function serveKeyFiles () {
+/*
+ * Copyright (c) 2014-2023 Bjoern Kimminich & the OWASP Juice Shop contributors.
+ * SPDX-License-Identifier: MIT
+ */
+
+import path = require('path')
+import { Request, Response, NextFunction } from 'express'
+
+module.exports = function serveKeyFiles () {
   return ({ params }: Request, res: Response, next: NextFunction) => {
     const file = params.file
+
     if (!file.includes('/')) {
-      res.sendFile(path.resolve('encryptionkeys/', file))   // немає фільтра за розширенням
+      res.sendFile(path.resolve('encryptionkeys/', file))
     } else {
       res.status(403)
       next(new Error('File names cannot contain forward slashes!'))

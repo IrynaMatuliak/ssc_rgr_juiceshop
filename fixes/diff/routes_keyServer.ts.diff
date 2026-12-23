@@ -1,0 +1,28 @@
+--- a/routes/keyServer.ts	2026-12-23 13:26:30.936901343 +0200
++++ b/routes/keyServer.ts	2026-12-23 13:27:52.384045069 +0200
+@@ -6,15 +6,21 @@
+ import path = require('path')
+ import { Request, Response, NextFunction } from 'express'
+ 
++// [РГР-13 FIX F2] віддавати лише публічні ключі (.pub), блокувати обхід шляху
+ module.exports = function serveKeyFiles () {
+   return ({ params }: Request, res: Response, next: NextFunction) => {
+     const file = params.file
+ 
+-    if (!file.includes('/')) {
+-      res.sendFile(path.resolve('encryptionkeys/', file))
+-    } else {
++    if (file.includes('/') || file.includes('\\') || file.includes('..')) {
+       res.status(403)
+-      next(new Error('File names cannot contain forward slashes!'))
++      next(new Error('File names cannot contain path separators!'))
++      return
+     }
++    if (!file.endsWith('.pub')) {
++      res.status(403)
++      next(new Error('Only public (.pub) key files may be served!'))
++      return
++    }
++    res.sendFile(path.resolve('encryptionkeys/', file))
+   }
+ }

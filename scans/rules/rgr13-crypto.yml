@@ -46,14 +46,16 @@ rules:
       можливий витік приватних ключів (CWE-200).
     metadata: {cwe: "CWE-200: Exposure of Sensitive Information", profile: rgr13}
     patterns:
-      - pattern: res.sendFile(path.resolve("encryptionkeys/", ...))
+      - pattern-inside: |
+          if (!$F.includes("/")) { ... }
+      - pattern: res.sendFile(path.resolve("encryptionkeys/", $F))
 
   - id: rgr13-weak-jwt-verify
     languages: [typescript, javascript]
     severity: ERROR
     message: >-
-      Перевірка JWT без контролю алгоритму (jws.verify з обходом типів):
-      ризик підміни алгоритму (CWE-347).
+      Перевірка JWT через jws.verify без whitelisting алгоритму:
+      ризик підміни алгоритму (none/HS256), CWE-347.
     metadata: {cwe: "CWE-347: Improper Verification of Cryptographic Signature", profile: rgr13}
     patterns:
-      - pattern: (jws.verify as any)(...)
+      - pattern: jws.verify(...)

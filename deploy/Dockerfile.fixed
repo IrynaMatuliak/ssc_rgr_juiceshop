@@ -1,2 +1,28 @@
-FROM bkimminich/juice-shop@sha256:4ad6595d7d2163136f8e54aaf6a38dea37aa1d470f46cd4da1160e659f6ccccd
-COPY fixes/overlay/ /juice-shop/
+# OWASP Juice Shop v14.5.1, зібраний З ДЖЕРЕЛА з виправленнями РГР-13 (профіль A02).
+# Виправлення накладаються на .ts ДО компіляції (tsc), тож рантайм build/app.js
+# справді відрізняється від оригінального образу :3000.
+FROM node:18 AS build
+ARG JS_TAG=v14.5.1
+
+RUN git clone --depth 1 --branch ${JS_TAG} https://github.com/juice-shop/juice-shop.git /juice-shop
+WORKDIR /juice-shop
+
+# 1) повні виправлені файли (переписані експортні модулі) + ротований публічний ключ
+COPY fixes/overlay/lib/insecurity.ts      lib/insecurity.ts
+COPY fixes/overlay/routes/keyServer.ts    routes/keyServer.ts
+COPY fixes/overlay/encryptionkeys/jwt.pub encryptionkeys/jwt.pub
+
+# 2) патч викликачів і залежностей (fetch-then-compare, RS256-pin, jsonwebtoken 9, без express-jwt)
+COPY fixes/patch/rgr13.patch /tmp/rgr13.patch
+RUN git apply --verbose /tmp/rgr13.patch
+
+# 3) збірка: frontend + tsc (компілює вже виправлений TypeScript у build/)
+RUN npm i -g typescript ts-node
+RUN npm install --omit=dev --unsafe-perm
+RUN mkdir -p logs ftp
+
+ENV NODE_ENV=unsafe
+EXPOSE 3000
+# приватний ключ (encryptionkeys/jwt.key) і секрети монтуються/передаються в рантаймі,
+# у образ вони НЕ потрапляють (див. deploy/compose.yml, deploy/gen-keys.sh)
+CMD ["node", "build/app.js"]

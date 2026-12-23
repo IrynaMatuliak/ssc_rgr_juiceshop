@@ -1,0 +1,11 @@
+--- a/routes/verify.ts	2026-12-23 13:26:30.978131426 +0200
++++ b/routes/verify.ts	2026-12-23 13:28:36.077060330 +0200
+@@ -101,7 +101,7 @@
+   const token = utils.jwtFrom(req)
+   if (token) {
+     const decoded = jws.decode(token) ? jwt.decode(token) : null
+-    jwt.verify(token, security.publicKey, (err: VerifyErrors | null, verified: JwtPayload) => {
++    jwt.verify(token, security.publicKey, { algorithms: ['RS256'] }, (err: VerifyErrors | null, verified: JwtPayload) => { // [РГР-13 FIX F7]
+       if (err === null) {
+         challengeUtils.solveIf(challenge, () => { return hasAlgorithm(token, algorithm) && hasEmail(decoded, email) })
+       }

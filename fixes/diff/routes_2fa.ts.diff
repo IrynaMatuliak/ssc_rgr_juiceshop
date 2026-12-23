@@ -1,0 +1,20 @@
+--- a/routes/2fa.ts	2026-12-23 13:26:30.970407235 +0200
++++ b/routes/2fa.ts	2026-12-23 13:28:36.076786940 +0200
+@@ -110,7 +110,7 @@
+ 
+     const { password, setupToken, initialToken } = req.body
+ 
+-    if (user.password !== security.hash(password)) {
++    if (!security.comparePassword(password, user.password)) { // [РГР-13 FIX F1]
+       throw new Error('Password doesnt match stored password')
+     }
+ 
+@@ -155,7 +155,7 @@
+ 
+     const { password } = req.body
+ 
+-    if (user.password !== security.hash(password)) {
++    if (!security.comparePassword(password, user.password)) { // [РГР-13 FIX F1]
+       throw new Error('Password doesnt match stored password')
+     }
+ 

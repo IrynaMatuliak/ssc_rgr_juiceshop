@@ -1,0 +1,20 @@
+--- a/routes/chatbot.ts	2026-12-23 13:26:30.986580014 +0200
++++ b/routes/chatbot.ts	2026-12-23 13:28:36.077320060 +0200
+@@ -157,7 +157,7 @@
+     const token = req.cookies.token || utils.jwtFrom(req)
+     if (token) {
+       const user: User = await new Promise((resolve, reject) => {
+-        jwt.verify(token, security.publicKey, (err: VerifyErrors | null, decoded: JwtPayload) => {
++        jwt.verify(token, security.publicKey, { algorithms: ['RS256'] }, (err: VerifyErrors | null, decoded: JwtPayload) => { // [РГР-13 FIX F7]
+           if (err !== null) {
+             res.status(401).json({
+               error: 'Unauthenticated user'
+@@ -218,7 +218,7 @@
+     }
+ 
+     const user: User = await new Promise((resolve, reject) => {
+-      jwt.verify(token, security.publicKey, (err: VerifyErrors | null, decoded: JwtPayload) => {
++      jwt.verify(token, security.publicKey, { algorithms: ['RS256'] }, (err: VerifyErrors | null, decoded: JwtPayload) => { // [РГР-13 FIX F7]
+         if (err !== null) {
+           res.status(401).json({
+             error: 'Unauthenticated user'

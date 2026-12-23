@@ -1,200 +1,6 @@
 {
   "auditReportVersion": 2,
   "vulnerabilities": {
-    "@ai-sdk/gateway": {
-      "name": "@ai-sdk/gateway",
-      "severity": "moderate",
-      "isDirect": false,
-      "via": [
-        "@ai-sdk/provider-utils"
-      ],
-      "effects": [],
-      "range": "2.0.122 - 2.0.192 || 3.0.160 - 3.0.173",
-      "nodes": [
-        "node_modules/@ai-sdk/gateway"
-      ],
-      "fixAvailable": true
-    },
-    "@ai-sdk/openai-compatible": {
-      "name": "@ai-sdk/openai-compatible",
-      "severity": "moderate",
-      "isDirect": true,
-      "via": [
-        "@ai-sdk/provider-utils"
-      ],
-      "effects": [],
-      "range": "1.0.47 - 1.0.65 || 2.0.63 - 2.0.67",
-      "nodes": [
-        "node_modules/@ai-sdk/openai-compatible"
-      ],
-      "fixAvailable": true
-    },
-    "@ai-sdk/provider-utils": {
-      "name": "@ai-sdk/provider-utils",
-      "severity": "moderate",
-      "isDirect": false,
-      "via": [
-        "undici"
-      ],
-      "effects": [
-        "@ai-sdk/gateway",
-        "@ai-sdk/openai-compatible",
-        "ai"
-      ],
-      "range": "3.0.31 - 3.0.48 || 4.0.41 - 4.0.45",
-      "nodes": [
-        "node_modules/@ai-sdk/provider-utils"
-      ],
-      "fixAvailable": true
-    },
-    "@cyclonedx/cyclonedx-library": {
-      "name": "@cyclonedx/cyclonedx-library",
-      "severity": "moderate",
-      "isDirect": false,
-      "via": [
-        "libxmljs2"
-      ],
-      "effects": [
-        "@cyclonedx/cyclonedx-npm"
-      ],
-      "range": ">=8.0.0-rc.0",
-      "nodes": [
-        "node_modules/@cyclonedx/cyclonedx-library"
-      ],
-      "fixAvailable": {
-        "name": "@cyclonedx/cyclonedx-npm",
-        "version": "2.0.0"
-      }
-    },
-    "@cyclonedx/cyclonedx-npm": {
-      "name": "@cyclonedx/cyclonedx-npm",
-      "severity": "high",
-      "isDirect": true,
-      "via": [
-        "@cyclonedx/cyclonedx-library",
-        {
-          "source": 1121296,
-          "name": "@cyclonedx/cyclonedx-npm",
-          "dependency": "@cyclonedx/cyclonedx-npm",
-          "title": "@cyclonedx/cyclonedx-npm: Shell Injection via Unsanitized --workspace Argument",
-          "url": "https://github.com/advisories/GHSA-v75r-vx73-82pj",
-          "severity": "high",
-          "cwe": [
-            "CWE-78"
-          ],
-          "cvss": {
-            "score": 0,
-            "vectorString": null
-          },
-          "range": ">=2.1.0 <5.0.0"
-        },
-        {
-          "source": 1224698,
-          "name": "@cyclonedx/cyclonedx-npm",
-          "dependency": "@cyclonedx/cyclonedx-npm",
-          "title": "@cyclonedx/cyclonedx-npm: Shell Injection via Unsanitized --workspace Argument on Windows",
-          "url": "https://github.com/advisories/GHSA-q69g-4hcv-6jg4",
-          "severity": "high",
-          "cwe": [
-            "CWE-78"
-          ],
-          "cvss": {
-            "score": 0,
-            "vectorString": null
-          },
-          "range": "<6.0.0"
-        },
-        "libxmljs2"
-      ],
-      "effects": [],
-      "range": "*",
-      "nodes": [
-        "node_modules/@cyclonedx/cyclonedx-npm"
-      ],
-      "fixAvailable": {
-        "name": "@cyclonedx/cyclonedx-npm",
-        "version": "2.0.0"
-      }
-    },
-    "@fastify/busboy": {
-      "name": "@fastify/busboy",
-      "severity": "high",
-      "isDirect": false,
-      "via": [
-        {
-          "source": 1240982,
-          "name": "@fastify/busboy",
-          "dependency": "@fastify/busboy",
-          "title": "@fastify/busboy vulnerable to Denial of Service via prototype-named multipart part header",
-          "url": "https://github.com/advisories/GHSA-x8mw-p69m-v3mx",
-          "severity": "high",
-          "cwe": [
-            "CWE-754"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": ">=1.0.0 <3.2.1"
-        },
-        {
-          "source": 1241276,
-          "name": "@fastify/busboy",
-          "dependency": "@fastify/busboy",
-          "title": "@fastify/busboy vulnerable to CRLF injection via multipart Content-Disposition filename and name",
-          "url": "https://github.com/advisories/GHSA-gxm5-99cw-xjw9",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-93"
-          ],
-          "cvss": {
-            "score": 5.8,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:L/A:N"
-          },
-          "range": "<3.2.2"
-        }
-      ],
-      "effects": [
-        "undici"
-      ],
-      "range": "<=3.2.1",
-      "nodes": [
-        "node_modules/@fastify/busboy"
-      ],
-      "fixAvailable": true
-    },
-    "@istanbuljs/nyc-config-typescript": {
-      "name": "@istanbuljs/nyc-config-typescript",
-      "severity": "moderate",
-      "isDirect": true,
-      "via": [
-        "nyc"
-      ],
-      "effects": [],
-      "range": ">=1.0.1",
-      "nodes": [
-        "node_modules/@istanbuljs/nyc-config-typescript"
-      ],
-      "fixAvailable": {
-        "name": "@istanbuljs/nyc-config-typescript",
-        "version": "1.0.0",
-        "isSemVerMajor": true
-      }
-    },
-    "@npmcli/move-file": {
-      "name": "@npmcli/move-file",
-      "severity": "moderate",
-      "isDirect": false,
-      "via": [
-        "rimraf"
-      ],
-      "effects": [],
-      "range": ">=1.1.0",
-      "nodes": [
-        "node_modules/@npmcli/move-file"
-      ],
-      "fixAvailable": true
-    },
     "@tootallnate/once": {
       "name": "@tootallnate/once",
       "severity": "low",
@@ -229,104 +35,6 @@
         "version": "6.0.1",
         "isSemVerMajor": true
       }
-    },
-    "@typescript-eslint/eslint-plugin": {
-      "name": "@typescript-eslint/eslint-plugin",
-      "severity": "moderate",
-      "isDirect": false,
-      "via": [
-        "@typescript-eslint/type-utils",
-        "@typescript-eslint/utils"
-      ],
-      "effects": [],
-      "range": "6.16.0 - 8.72.2",
-      "nodes": [
-        "node_modules/@typescript-eslint/eslint-plugin"
-      ],
-      "fixAvailable": true
-    },
-    "@typescript-eslint/parser": {
-      "name": "@typescript-eslint/parser",
-      "severity": "moderate",
-      "isDirect": false,
-      "via": [
-        "@typescript-eslint/typescript-estree"
-      ],
-      "effects": [
-        "typescript-eslint"
-      ],
-      "range": "6.16.0 - 8.72.2",
-      "nodes": [
-        "node_modules/@typescript-eslint/parser"
-      ],
-      "fixAvailable": true
-    },
-    "@typescript-eslint/type-utils": {
-      "name": "@typescript-eslint/type-utils",
-      "severity": "moderate",
-      "isDirect": false,
-      "via": [
-        "@typescript-eslint/typescript-estree",
-        "@typescript-eslint/utils"
-      ],
-      "effects": [
-        "@typescript-eslint/eslint-plugin"
-      ],
-      "range": "6.16.0 - 8.72.2",
-      "nodes": [
-        "node_modules/@typescript-eslint/type-utils"
-      ],
-      "fixAvailable": true
-    },
-    "@typescript-eslint/typescript-estree": {
-      "name": "@typescript-eslint/typescript-estree",
-      "severity": "moderate",
-      "isDirect": false,
-      "via": [
-        "minimatch"
-      ],
-      "effects": [
-        "@typescript-eslint/parser",
-        "@typescript-eslint/type-utils",
-        "@typescript-eslint/utils",
-        "typescript-eslint"
-      ],
-      "range": "6.16.0 - 8.72.2",
-      "nodes": [
-        "node_modules/@typescript-eslint/typescript-estree"
-      ],
-      "fixAvailable": true
-    },
-    "@typescript-eslint/utils": {
-      "name": "@typescript-eslint/utils",
-      "severity": "moderate",
-      "isDirect": false,
-      "via": [
-        "@typescript-eslint/typescript-estree"
-      ],
-      "effects": [
-        "typescript-eslint"
-      ],
-      "range": "6.16.0 - 8.72.2",
-      "nodes": [
-        "node_modules/@typescript-eslint/utils"
-      ],
-      "fixAvailable": true
-    },
-    "ai": {
-      "name": "ai",
-      "severity": "moderate",
-      "isDirect": true,
-      "via": [
-        "@ai-sdk/gateway",
-        "@ai-sdk/provider-utils"
-      ],
-      "effects": [],
-      "range": "5.0.223 - 5.0.301 || 6.0.238 - 6.0.255 || 7.0.0-beta.0 - 7.0.0-beta.1-gr2m-test",
-      "nodes": [
-        "node_modules/ai"
-      ],
-      "fixAvailable": true
     },
     "base64url": {
       "name": "base64url",
@@ -364,284 +72,18 @@
         "isSemVerMajor": true
       }
     },
-    "basic-ftp": {
-      "name": "basic-ftp",
-      "severity": "high",
-      "isDirect": false,
-      "via": [
-        {
-          "source": 1240853,
-          "name": "basic-ftp",
-          "dependency": "basic-ftp",
-          "title": "basic-ftp: Quadratic-time CPU denial of service in Client.list() Unix directory-listing parser (RE_LINE backtracking)",
-          "url": "https://github.com/advisories/GHSA-c475-qrg2-pj4r",
-          "severity": "high",
-          "cwe": [
-            "CWE-1333"
-          ],
-          "cvss": {
-            "score": 0,
-            "vectorString": null
-          },
-          "range": "<=6.2.0"
-        },
-        {
-          "source": 1246355,
-          "name": "basic-ftp",
-          "dependency": "basic-ftp",
-          "title": "basic-ftp: Uncaught TypeError in MLSD directory-listing parser via __proto__ fact name causes DoS in Client.list()",
-          "url": "https://github.com/advisories/GHSA-5pm8-86m8-9m6r",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-248",
-            "CWE-1321"
-          ],
-          "cvss": {
-            "score": 5.3,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
-          },
-          "range": "<=6.2.3"
-        },
-        {
-          "source": 1246367,
-          "name": "basic-ftp",
-          "dependency": "basic-ftp",
-          "title": "basic-ftp: Uncaught exception crashes the Node.js process when a password (or resumed-download path) contains CR/LF",
-          "url": "https://github.com/advisories/GHSA-r4jh-29pc-gfqr",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-248",
-            "CWE-755"
-          ],
-          "cvss": {
-            "score": 5.9,
-            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": "<=6.2.2"
-        }
-      ],
-      "effects": [
-        "get-uri"
-      ],
-      "range": "<=6.2.3",
-      "nodes": [
-        "node_modules/basic-ftp"
-      ],
-      "fixAvailable": true
-    },
-    "body-parser": {
-      "name": "body-parser",
-      "severity": "high",
-      "isDirect": false,
-      "via": [
-        {
-          "source": 1243073,
-          "name": "body-parser",
-          "dependency": "body-parser",
-          "title": "body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body",
-          "url": "https://github.com/advisories/GHSA-27r3-jxmh-p828",
-          "severity": "high",
-          "cwe": [
-            "CWE-248"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": "<1.20.9"
-        }
-      ],
-      "effects": [],
-      "range": "<1.20.9",
-      "nodes": [
-        "node_modules/body-parser"
-      ],
-      "fixAvailable": true
-    },
-    "brace-expansion": {
-      "name": "brace-expansion",
-      "severity": "high",
-      "isDirect": false,
-      "via": [
-        {
-          "source": 1240100,
-          "name": "brace-expansion",
-          "dependency": "brace-expansion",
-          "title": "brace-expansion: Quadratic-time expansion of the `{a},b}` rewrite causes CPU denial of service",
-          "url": "https://github.com/advisories/GHSA-q2hr-2g5m-vwhr",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-400",
-            "CWE-407"
-          ],
-          "cvss": {
-            "score": 5.3,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
-          },
-          "range": "<1.1.21"
-        },
-        {
-          "source": 1240101,
-          "name": "brace-expansion",
-          "dependency": "brace-expansion",
-          "title": "brace-expansion: Quadratic-time expansion of the `{a},b}` rewrite causes CPU denial of service",
-          "url": "https://github.com/advisories/GHSA-q2hr-2g5m-vwhr",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-400",
-            "CWE-407"
-          ],
-          "cvss": {
-            "score": 5.3,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
-          },
-          "range": ">=2.0.0 <2.1.7"
-        },
-        {
-          "source": 1240103,
-          "name": "brace-expansion",
-          "dependency": "brace-expansion",
-          "title": "brace-expansion: Quadratic-time expansion of the `{a},b}` rewrite causes CPU denial of service",
-          "url": "https://github.com/advisories/GHSA-q2hr-2g5m-vwhr",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-400",
-            "CWE-407"
-          ],
-          "cvss": {
-            "score": 5.3,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
-          },
-          "range": ">=4.0.0 <5.0.12"
-        },
-        {
-          "source": 1240104,
-          "name": "brace-expansion",
-          "dependency": "brace-expansion",
-          "title": "brace-expansion: DoS via uncontrolled recursion on nested brace groups causing stack exhaustion",
-          "url": "https://github.com/advisories/GHSA-qhr7-859c-m2p7",
-          "severity": "high",
-          "cwe": [
-            "CWE-400",
-            "CWE-674"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": "<1.1.20"
-        },
-        {
-          "source": 1240105,
-          "name": "brace-expansion",
-          "dependency": "brace-expansion",
-          "title": "brace-expansion: DoS via uncontrolled recursion on nested brace groups causing stack exhaustion",
-          "url": "https://github.com/advisories/GHSA-qhr7-859c-m2p7",
-          "severity": "high",
-          "cwe": [
-            "CWE-400",
-            "CWE-674"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": ">=2.0.0 <2.1.6"
-        },
-        {
-          "source": 1240107,
-          "name": "brace-expansion",
-          "dependency": "brace-expansion",
-          "title": "brace-expansion: DoS via uncontrolled recursion on nested brace groups causing stack exhaustion",
-          "url": "https://github.com/advisories/GHSA-qhr7-859c-m2p7",
-          "severity": "high",
-          "cwe": [
-            "CWE-400",
-            "CWE-674"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": ">=4.0.0 <5.0.11"
-        },
-        {
-          "source": 1240108,
-          "name": "brace-expansion",
-          "dependency": "brace-expansion",
-          "title": "brace-expansion: DoS via uncontrolled recursion in parseCommaParts causing stack exhaustion",
-          "url": "https://github.com/advisories/GHSA-6j4f-fj2g-mc7p",
-          "severity": "high",
-          "cwe": [
-            "CWE-400",
-            "CWE-674"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": "<1.1.19"
-        },
-        {
-          "source": 1240109,
-          "name": "brace-expansion",
-          "dependency": "brace-expansion",
-          "title": "brace-expansion: DoS via uncontrolled recursion in parseCommaParts causing stack exhaustion",
-          "url": "https://github.com/advisories/GHSA-6j4f-fj2g-mc7p",
-          "severity": "high",
-          "cwe": [
-            "CWE-400",
-            "CWE-674"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": ">=2.0.0 <2.1.5"
-        },
-        {
-          "source": 1240111,
-          "name": "brace-expansion",
-          "dependency": "brace-expansion",
-          "title": "brace-expansion: DoS via uncontrolled recursion in parseCommaParts causing stack exhaustion",
-          "url": "https://github.com/advisories/GHSA-6j4f-fj2g-mc7p",
-          "severity": "high",
-          "cwe": [
-            "CWE-400",
-            "CWE-674"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": ">=4.0.0 <5.0.10"
-        }
-      ],
-      "effects": [],
-      "range": "<=1.1.20 || 2.0.0 - 2.1.6 || 4.0.0 - 5.0.11",
-      "nodes": [
-        "node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion",
-        "node_modules/brace-expansion",
-        "node_modules/glob/node_modules/brace-expansion"
-      ],
-      "fixAvailable": true
-    },
     "cacache": {
       "name": "cacache",
       "severity": "high",
       "isDirect": false,
       "via": [
-        "glob",
-        "glob",
-        "rimraf",
         "tar"
       ],
       "effects": [
         "make-fetch-happen"
       ],
-      "range": "<=21.0.1",
+      "range": "14.0.0 - 18.0.4",
       "nodes": [
-        "node_modules/cacache",
         "node_modules/sqlite3/node_modules/cacache"
       ],
       "fixAvailable": {
@@ -649,97 +91,6 @@
         "version": "6.0.1",
         "isSemVerMajor": true
       }
-    },
-    "compression": {
-      "name": "compression",
-      "severity": "high",
-      "isDirect": true,
-      "via": [
-        {
-          "source": 1241221,
-          "name": "compression",
-          "dependency": "compression",
-          "title": "compression vulnerable to Denial of Service via memory leak on premature response close",
-          "url": "https://github.com/advisories/GHSA-vc2v-76pw-4v95",
-          "severity": "high",
-          "cwe": [
-            "CWE-401",
-            "CWE-459"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": "<1.8.2"
-        }
-      ],
-      "effects": [],
-      "range": "<1.8.2",
-      "nodes": [
-        "node_modules/compression"
-      ],
-      "fixAvailable": true
-    },
-    "cross-spawn": {
-      "name": "cross-spawn",
-      "severity": "critical",
-      "isDirect": false,
-      "via": [
-        {
-          "source": 1250823,
-          "name": "cross-spawn",
-          "dependency": "cross-spawn",
-          "title": "cross-spawn: Command injection on Windows when spawning batch files",
-          "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
-          "severity": "critical",
-          "cwe": [
-            "CWE-78"
-          ],
-          "cvss": {
-            "score": 0,
-            "vectorString": null
-          },
-          "range": ">=7.0.0 <7.1.0"
-        },
-        {
-          "source": 1251546,
-          "name": "cross-spawn",
-          "dependency": "cross-spawn",
-          "title": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
-          "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
-          "severity": "high",
-          "cwe": [
-            "CWE-88"
-          ],
-          "cvss": {
-            "score": 0,
-            "vectorString": null
-          },
-          "range": ">=7.0.4 <7.1.0"
-        },
-        {
-          "source": 1251581,
-          "name": "cross-spawn",
-          "dependency": "cross-spawn",
-          "title": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
-          "url": "https://github.com/advisories/GHSA-w3gc-668g-rf8f",
-          "severity": "high",
-          "cwe": [
-            "CWE-78"
-          ],
-          "cvss": {
-            "score": 8.1,
-            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
-          },
-          "range": ">=7.0.0 <7.1.1"
-        }
-      ],
-      "effects": [],
-      "range": "7.0.0 - 7.1.0",
-      "nodes": [
-        "node_modules/cross-spawn"
-      ],
-      "fixAvailable": true
     },
     "crypto-js": {
       "name": "crypto-js",
@@ -796,79 +147,56 @@
         "isSemVerMajor": true
       }
     },
-    "engine.io": {
-      "name": "engine.io",
-      "severity": "high",
+    "domutils": {
+      "name": "domutils",
+      "severity": "moderate",
       "isDirect": false,
       "via": [
         {
-          "source": 1250824,
-          "name": "engine.io",
-          "dependency": "engine.io",
-          "title": "Socket.IO: Engine.IO DoS via unhandled upgrade error",
-          "url": "https://github.com/advisories/GHSA-v775-f652-7rv6",
-          "severity": "high",
+          "source": 1254458,
+          "name": "domutils",
+          "dependency": "domutils",
+          "title": "domutils: Deeply nested documents overflow the call stack during text extraction",
+          "url": "https://github.com/advisories/GHSA-f3vc-4w2g-4762",
+          "severity": "moderate",
           "cwe": [
-            "CWE-248"
+            "CWE-674"
           ],
           "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
           },
-          "range": "<6.6.12"
+          "range": ">=1.1.0 <=4.0.2"
         },
         {
-          "source": 1251592,
-          "name": "engine.io",
-          "dependency": "engine.io",
-          "title": "Socket.IO: Engine.IO DoS via memory exhaustion",
-          "url": "https://github.com/advisories/GHSA-c8pq-854x-25q2",
-          "severity": "high",
+          "source": 1254459,
+          "name": "domutils",
+          "dependency": "domutils",
+          "title": "domutils: Deeply nested documents overflow the call stack in findOne(), existsOne() and getElementById()",
+          "url": "https://github.com/advisories/GHSA-5pwf-qwq7-cwxj",
+          "severity": "moderate",
           "cwe": [
-            "CWE-770"
+            "CWE-674"
           ],
           "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
           },
-          "range": "<6.6.13"
-        },
-        "ws"
+          "range": ">=1.0.0 <=4.0.2"
+        }
       ],
-      "effects": [],
-      "range": "<=6.6.12",
+      "effects": [
+        "htmlparser2"
+      ],
+      "range": "<=4.0.2",
       "nodes": [
-        "node_modules/engine.io"
+        "node_modules/sanitize-html/node_modules/domutils"
       ],
-      "fixAvailable": true
-    },
-    "engine.io-client": {
-      "name": "engine.io-client",
-      "severity": "high",
-      "isDirect": false,
-      "via": [
-        "ws"
-      ],
-      "effects": [],
-      "range": "0.7.0 || 0.7.8 - 0.7.9 || 6.0.0 - 6.6.8",
-      "nodes": [
-        "node_modules/engine.io-client"
-      ],
-      "fixAvailable": true
-    },
-    "ethers": {
-      "name": "ethers",
-      "severity": "high",
-      "isDirect": true,
-      "via": [
-        "ws"
-      ],
-      "effects": [],
-      "range": "6.0.0-beta.1 - 6.17.0",
-      "nodes": [
-        "node_modules/ethers"
-      ],
-      "fixAvailable": true
+      "fixAvailable": {
+        "name": "sanitize-html",
+        "version": "2.19.0",
+        "isSemVerMajor": true
+      }
     },
     "express-jwt": {
       "name": "express-jwt",
@@ -905,184 +233,6 @@
         "isSemVerMajor": true
       }
     },
-    "fast-uri": {
-      "name": "fast-uri",
-      "severity": "high",
-      "isDirect": false,
-      "via": [
-        {
-          "source": 1158521,
-          "name": "fast-uri",
-          "dependency": "fast-uri",
-          "title": "fast-uri vulnerable to host confusion via skipped IDN canonicalization on scheme-relative references",
-          "url": "https://github.com/advisories/GHSA-5jgf-p345-68v8",
-          "severity": "high",
-          "cwe": [
-            "CWE-436"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
-          },
-          "range": ">=3.1.3 <3.1.6"
-        },
-        {
-          "source": 1158524,
-          "name": "fast-uri",
-          "dependency": "fast-uri",
-          "title": "fast-uri vulnerable to server-side request forgery via malformed IPv6 normalization",
-          "url": "https://github.com/advisories/GHSA-f65p-4m7j-42xc",
-          "severity": "high",
-          "cwe": [
-            "CWE-20",
-            "CWE-918"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
-          },
-          "range": ">=3.0.0 <3.1.6"
-        },
-        {
-          "source": 1158527,
-          "name": "fast-uri",
-          "dependency": "fast-uri",
-          "title": "fast-uri vulnerable to server-side request forgery via repeated hostname percent-decoding",
-          "url": "https://github.com/advisories/GHSA-fph4-wmhf-6fwf",
-          "severity": "high",
-          "cwe": [
-            "CWE-174",
-            "CWE-918"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
-          },
-          "range": ">=3.1.2 <3.1.6"
-        },
-        {
-          "source": 1158530,
-          "name": "fast-uri",
-          "dependency": "fast-uri",
-          "title": "fast-uri vulnerable to host confusion via percent-encoded scheme normalization",
-          "url": "https://github.com/advisories/GHSA-jqff-g426-hqxp",
-          "severity": "high",
-          "cwe": [
-            "CWE-177"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
-          },
-          "range": ">=3.0.0 <3.1.6"
-        },
-        {
-          "source": 1239943,
-          "name": "fast-uri",
-          "dependency": "fast-uri",
-          "title": "fast-uri vulnerable to authority injection via an unvalidated port in serialize",
-          "url": "https://github.com/advisories/GHSA-qw65-cvwx-89v3",
-          "severity": "high",
-          "cwe": [
-            "CWE-116"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
-          },
-          "range": ">=3.0.0 <3.1.7"
-        },
-        {
-          "source": 1240091,
-          "name": "fast-uri",
-          "dependency": "fast-uri",
-          "title": "fast-uri vulnerable to inconsistent host case normalization via percent-encoded octets",
-          "url": "https://github.com/advisories/GHSA-hrr3-gc8f-f4qj",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-178"
-          ],
-          "cvss": {
-            "score": 4.8,
-            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
-          },
-          "range": ">=3.0.0 <3.1.8"
-        },
-        {
-          "source": 1243098,
-          "name": "fast-uri",
-          "dependency": "fast-uri",
-          "title": "fast-uri vulnerable to URI scheme spoofing via percent-encoded scheme decoding",
-          "url": "https://github.com/advisories/GHSA-w74x-v6f9-j3xg",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-172",
-            "CWE-180"
-          ],
-          "cvss": {
-            "score": 6.1,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
-          },
-          "range": ">=3.0.0 <3.1.9"
-        },
-        {
-          "source": 1243101,
-          "name": "fast-uri",
-          "dependency": "fast-uri",
-          "title": "fast-uri vulnerable to improper path equivalence in relative reference normalization",
-          "url": "https://github.com/advisories/GHSA-xhq7-xmqj-769h",
-          "severity": "low",
-          "cwe": [
-            "CWE-41"
-          ],
-          "cvss": {
-            "score": 3.7,
-            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
-          },
-          "range": ">=3.0.0 <3.1.9"
-        },
-        {
-          "source": 1243104,
-          "name": "fast-uri",
-          "dependency": "fast-uri",
-          "title": "fast-uri vulnerable to host confusion via unchecked WHATWG host canonicalization",
-          "url": "https://github.com/advisories/GHSA-wjr9-j795-jxcr",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-20",
-            "CWE-436"
-          ],
-          "cvss": {
-            "score": 4.8,
-            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
-          },
-          "range": ">=3.1.3 <3.1.9"
-        },
-        {
-          "source": 1243107,
-          "name": "fast-uri",
-          "dependency": "fast-uri",
-          "title": "fast-uri vulnerable to scheme injection via an unescaped first-segment colon in suffix references",
-          "url": "https://github.com/advisories/GHSA-333x-w4r6-6crp",
-          "severity": "low",
-          "cwe": [
-            "CWE-41",
-            "CWE-116"
-          ],
-          "cvss": {
-            "score": 3.7,
-            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
-          },
-          "range": ">=3.0.0 <3.1.9"
-        }
-      ],
-      "effects": [],
-      "range": "3.0.0 - 3.1.8",
-      "nodes": [
-        "node_modules/fast-uri"
-      ],
-      "fixAvailable": true
-    },
     "file-type": {
       "name": "file-type",
       "severity": "moderate",
@@ -1116,151 +266,9 @@
         "isSemVerMajor": true
       }
     },
-    "get-uri": {
-      "name": "get-uri",
-      "severity": "high",
-      "isDirect": false,
-      "via": [
-        "basic-ftp"
-      ],
-      "effects": [
-        "pac-proxy-agent"
-      ],
-      "range": "5.0.0 - 8.0.1",
-      "nodes": [
-        "node_modules/get-uri"
-      ],
-      "fixAvailable": true
-    },
-    "glob": {
-      "name": "glob",
-      "severity": "moderate",
-      "isDirect": false,
-      "via": [
-        {
-          "source": 1250742,
-          "name": "glob",
-          "dependency": "glob",
-          "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
-          "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-400"
-          ],
-          "cvss": {
-            "score": 0,
-            "vectorString": null
-          },
-          "range": ">=9.0.0 <13.0.7"
-        },
-        {
-          "source": 1251594,
-          "name": "glob",
-          "dependency": "glob",
-          "title": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
-          "url": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-20",
-            "CWE-693"
-          ],
-          "cvss": {
-            "score": 0,
-            "vectorString": null
-          },
-          "range": "<=14.0.5"
-        },
-        "minimatch"
-      ],
-      "effects": [
-        "cacache",
-        "node-gyp",
-        "nyc",
-        "rimraf",
-        "test-exclude"
-      ],
-      "range": "<=14.0.5",
-      "nodes": [
-        "node_modules/glob",
-        "node_modules/nyc/node_modules/glob",
-        "node_modules/rimraf/node_modules/glob",
-        "node_modules/sqlite3/node_modules/glob",
-        "node_modules/test-exclude/node_modules/glob"
-      ],
-      "fixAvailable": {
-        "name": "nyc",
-        "version": "3.1.0",
-        "isSemVerMajor": true
-      }
-    },
-    "handlebars": {
-      "name": "handlebars",
-      "severity": "critical",
-      "isDirect": false,
-      "via": [
-        {
-          "source": 1241676,
-          "name": "handlebars",
-          "dependency": "handlebars",
-          "title": "Handlebars: JavaScript Injection via Unsafe Inline Embedding of Precompiled Templates",
-          "url": "https://github.com/advisories/GHSA-xw65-4hp5-5hc7",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-116"
-          ],
-          "cvss": {
-            "score": 4.7,
-            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N"
-          },
-          "range": ">=4.0.0 <=4.7.9"
-        },
-        {
-          "source": 1241677,
-          "name": "handlebars",
-          "dependency": "handlebars",
-          "title": "Handlebars: JavaScript Injection via AST Type Confusion in compile (bypass of CVE-2026-33937)",
-          "url": "https://github.com/advisories/GHSA-8r5x-fm3f-whwj",
-          "severity": "critical",
-          "cwe": [
-            "CWE-94",
-            "CWE-843"
-          ],
-          "cvss": {
-            "score": 9.8,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
-          },
-          "range": ">=4.0.0 <=4.7.9"
-        },
-        {
-          "source": 1242173,
-          "name": "handlebars",
-          "dependency": "handlebars",
-          "title": "Handlebars: JavaScript Injection via Own Property Check Bypass",
-          "url": "https://github.com/advisories/GHSA-p8wg-vrv2-v86f",
-          "severity": "critical",
-          "cwe": [
-            "CWE-184",
-            "CWE-1289"
-          ],
-          "cvss": {
-            "score": 0,
-            "vectorString": null
-          },
-          "range": ">=3.0.0 <=4.7.9"
-        }
-      ],
-      "effects": [
-        "hbs"
-      ],
-      "range": "3.0.0 - 4.7.9",
-      "nodes": [
-        "node_modules/handlebars"
-      ],
-      "fixAvailable": false
-    },
     "hbs": {
       "name": "hbs",
-      "severity": "critical",
+      "severity": "moderate",
       "isDirect": true,
       "via": [
         {
@@ -1280,8 +288,7 @@
             "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:N/A:N"
           },
           "range": "<=4.4.0"
-        },
-        "handlebars"
+        }
       ],
       "effects": [],
       "range": "*",
@@ -1289,6 +296,26 @@
         "node_modules/hbs"
       ],
       "fixAvailable": false
+    },
+    "htmlparser2": {
+      "name": "htmlparser2",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "domutils"
+      ],
+      "effects": [
+        "sanitize-html"
+      ],
+      "range": "3.0.0 - 10.1.0",
+      "nodes": [
+        "node_modules/sanitize-html/node_modules/htmlparser2"
+      ],
+      "fixAvailable": {
+        "name": "sanitize-html",
+        "version": "2.19.0",
+        "isSemVerMajor": true
+      }
     },
     "http-proxy-agent": {
       "name": "http-proxy-agent",
@@ -1309,204 +336,6 @@
         "version": "6.0.1",
         "isSemVerMajor": true
       }
-    },
-    "ip-address": {
-      "name": "ip-address",
-      "severity": "moderate",
-      "isDirect": false,
-      "via": [
-        {
-          "source": 1239948,
-          "name": "ip-address",
-          "dependency": "ip-address",
-          "title": "ip-address: Address6.isLinkLocal() recognizes fe80::/64 rather than fe80::/10, allowing SSRF and trust-boundary bypass to on-link hosts",
-          "url": "https://github.com/advisories/GHSA-rpw4-54j3-4h4q",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-697",
-            "CWE-918"
-          ],
-          "cvss": {
-            "score": 0,
-            "vectorString": null
-          },
-          "range": "<=10.5.0"
-        },
-        {
-          "source": 1239949,
-          "name": "ip-address",
-          "dependency": "ip-address",
-          "title": "ip-address: no classifier recognizes the NAT64 local-use range 64:ff9b:1::/48, allowing SSRF and trust-boundary bypass",
-          "url": "https://github.com/advisories/GHSA-2vr4-cq9g-pvrc",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-918"
-          ],
-          "cvss": {
-            "score": 0,
-            "vectorString": null
-          },
-          "range": ">=10.2.0 <=10.5.0"
-        },
-        {
-          "source": 1240097,
-          "name": "ip-address",
-          "dependency": "ip-address",
-          "title": "ip-address: isInSubnet() and isHostInSubnet() compare addresses of different families as if they shared an address space, allowing an allowlist check to admit an address outside its range",
-          "url": "https://github.com/advisories/GHSA-j6r3-76f7-8jcv",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-697",
-            "CWE-843"
-          ],
-          "cvss": {
-            "score": 0,
-            "vectorString": null
-          },
-          "range": "<=10.7.0"
-        },
-        {
-          "source": 1240098,
-          "name": "ip-address",
-          "dependency": "ip-address",
-          "title": "ip-address: Address6 builds a parse diagnostic proportional to the input with no length bound, allowing a single long string to stall or crash the process",
-          "url": "https://github.com/advisories/GHSA-h3mg-xc3c-68pw",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-400",
-            "CWE-770"
-          ],
-          "cvss": {
-            "score": 0,
-            "vectorString": null
-          },
-          "range": "<=10.7.0"
-        },
-        {
-          "source": 1242883,
-          "name": "ip-address",
-          "dependency": "ip-address",
-          "title": "ip-address: Address6 matches a zone identifier in quadratic time ahead of its length limit, allowing a single long string to stall the process",
-          "url": "https://github.com/advisories/GHSA-rxp7-6hxx-x8q5",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-1333"
-          ],
-          "cvss": {
-            "score": 0,
-            "vectorString": null
-          },
-          "range": "<=10.7.3"
-        }
-      ],
-      "effects": [],
-      "range": "<=10.7.3",
-      "nodes": [
-        "node_modules/ip-address"
-      ],
-      "fixAvailable": true
-    },
-    "istanbul-lib-processinfo": {
-      "name": "istanbul-lib-processinfo",
-      "severity": "moderate",
-      "isDirect": false,
-      "via": [
-        "rimraf",
-        "uuid"
-      ],
-      "effects": [
-        "nyc"
-      ],
-      "range": "<=3.0.0",
-      "nodes": [
-        "node_modules/istanbul-lib-processinfo"
-      ],
-      "fixAvailable": {
-        "name": "nyc",
-        "version": "3.1.0",
-        "isSemVerMajor": true
-      }
-    },
-    "js-yaml": {
-      "name": "js-yaml",
-      "severity": "high",
-      "isDirect": true,
-      "via": [
-        {
-          "source": 1138114,
-          "name": "js-yaml",
-          "dependency": "js-yaml",
-          "title": "JS-YAML: Quadratic CPU consumption in !!omap resolution (3.x and 4.x) — CVE-2026-59870 fix not backported",
-          "url": "https://github.com/advisories/GHSA-5p4m-2wfm-xmqj",
-          "severity": "high",
-          "cwe": [
-            "CWE-407"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": ">=3.0.0 <3.15.1"
-        },
-        {
-          "source": 1138115,
-          "name": "js-yaml",
-          "dependency": "js-yaml",
-          "title": "JS-YAML: Quadratic CPU consumption in !!omap resolution (3.x and 4.x) — CVE-2026-59870 fix not backported",
-          "url": "https://github.com/advisories/GHSA-5p4m-2wfm-xmqj",
-          "severity": "high",
-          "cwe": [
-            "CWE-407"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": ">=4.0.0 <4.3.1"
-        },
-        {
-          "source": 1193726,
-          "name": "js-yaml",
-          "dependency": "js-yaml",
-          "title": "js-yaml: maxTotalMergeKeys does not limit CPU use for empty merge sources",
-          "url": "https://github.com/advisories/GHSA-2883-xcg3-v3hh",
-          "severity": "high",
-          "cwe": [
-            "CWE-400",
-            "CWE-407"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": ">=3.0.0 <3.15.2"
-        },
-        {
-          "source": 1193727,
-          "name": "js-yaml",
-          "dependency": "js-yaml",
-          "title": "js-yaml: maxTotalMergeKeys does not limit CPU use for empty merge sources",
-          "url": "https://github.com/advisories/GHSA-2883-xcg3-v3hh",
-          "severity": "high",
-          "cwe": [
-            "CWE-400",
-            "CWE-407"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": ">=4.0.0 <4.3.2"
-        }
-      ],
-      "effects": [],
-      "range": "3.0.0 - 3.15.1 || 4.0.0 - 4.3.1",
-      "nodes": [
-        "node_modules/@eslint/eslintrc/node_modules/js-yaml",
-        "node_modules/js-yaml",
-        "node_modules/xmlbuilder2/node_modules/js-yaml"
-      ],
-      "fixAvailable": true
     },
     "jsonwebtoken": {
       "name": "jsonwebtoken",
@@ -1668,26 +497,6 @@
         "isSemVerMajor": true
       }
     },
-    "libxmljs2": {
-      "name": "libxmljs2",
-      "severity": "moderate",
-      "isDirect": false,
-      "via": [
-        "node-gyp"
-      ],
-      "effects": [
-        "@cyclonedx/cyclonedx-library",
-        "@cyclonedx/cyclonedx-npm"
-      ],
-      "range": ">=0.35.0",
-      "nodes": [
-        "node_modules/libxmljs2"
-      ],
-      "fixAvailable": {
-        "name": "@cyclonedx/cyclonedx-npm",
-        "version": "2.0.0"
-      }
-    },
     "lodash": {
       "name": "lodash",
       "severity": "critical",
@@ -1776,19 +585,17 @@
     },
     "make-fetch-happen": {
       "name": "make-fetch-happen",
-      "severity": "moderate",
+      "severity": "high",
       "isDirect": false,
       "via": [
-        "cacache",
         "cacache",
         "http-proxy-agent"
       ],
       "effects": [
         "node-gyp"
       ],
-      "range": "<=15.0.6",
+      "range": "7.1.1 - 14.0.0",
       "nodes": [
-        "node_modules/make-fetch-happen",
         "node_modules/sqlite3/node_modules/make-fetch-happen"
       ],
       "fixAvailable": {
@@ -1825,59 +632,6 @@
         "node_modules/marsdb"
       ],
       "fixAvailable": false
-    },
-    "minimatch": {
-      "name": "minimatch",
-      "severity": "moderate",
-      "isDirect": false,
-      "via": [
-        {
-          "source": 1244623,
-          "name": "minimatch",
-          "dependency": "minimatch",
-          "title": "minimatch has potential denial of service via globparts amplification",
-          "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-405"
-          ],
-          "cvss": {
-            "score": 0,
-            "vectorString": null
-          },
-          "range": ">=7.0.0 <11.0.1"
-        },
-        {
-          "source": 1251034,
-          "name": "minimatch",
-          "dependency": "minimatch",
-          "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
-          "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-116"
-          ],
-          "cvss": {
-            "score": 5.4,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
-          },
-          "range": ">=7.4.0 <=11.0.7"
-        }
-      ],
-      "effects": [
-        "@typescript-eslint/typescript-estree",
-        "glob"
-      ],
-      "range": "7.0.0 - 11.0.7",
-      "nodes": [
-        "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
-        "node_modules/glob/node_modules/minimatch"
-      ],
-      "fixAvailable": {
-        "name": "nyc",
-        "version": "3.1.0",
-        "isSemVerMajor": true
-      }
     },
     "moment": {
       "name": "moment",
@@ -1932,31 +686,14 @@
             "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
           },
           "range": "<2.29.2"
-        },
-        {
-          "source": 1240099,
-          "name": "moment",
-          "dependency": "moment",
-          "title": "moment vulnerable to Path Traversal via crafted non-string locale name",
-          "url": "https://github.com/advisories/GHSA-4p3w-j4w9-5jqw",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-27"
-          ],
-          "cvss": {
-            "score": 5.9,
-            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N"
-          },
-          "range": ">=2.29.2 <2.31.0"
         }
       ],
       "effects": [
         "jsonwebtoken"
       ],
-      "range": "<=2.30.1",
+      "range": "<=2.29.1",
       "nodes": [
-        "node_modules/express-jwt/node_modules/moment",
-        "node_modules/moment"
+        "node_modules/express-jwt/node_modules/moment"
       ],
       "fixAvailable": {
         "name": "jsonwebtoken",
@@ -1964,99 +701,19 @@
         "isSemVerMajor": true
       }
     },
-    "morgan": {
-      "name": "morgan",
-      "severity": "moderate",
-      "isDirect": true,
-      "via": [
-        {
-          "source": 1193794,
-          "name": "morgan",
-          "dependency": "morgan",
-          "title": "morgan vulnerable to Log Forging via unescaped Unicode line separators",
-          "url": "https://github.com/advisories/GHSA-jxfw-x594-9x9m",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-117"
-          ],
-          "cvss": {
-            "score": 5.3,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
-          },
-          "range": "<1.12.0"
-        },
-        {
-          "source": 1239936,
-          "name": "morgan",
-          "dependency": "morgan",
-          "title": "morgan vulnerable to Log Injection via unescaped double quote in quoted log fields",
-          "url": "https://github.com/advisories/GHSA-9f6g-j8ch-79g4",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-117"
-          ],
-          "cvss": {
-            "score": 5.3,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
-          },
-          "range": "<1.12.1"
-        }
-      ],
-      "effects": [],
-      "range": "<=1.12.0",
-      "nodes": [
-        "node_modules/morgan"
-      ],
-      "fixAvailable": true
-    },
-    "multer": {
-      "name": "multer",
-      "severity": "high",
-      "isDirect": true,
-      "via": [
-        {
-          "source": 1243083,
-          "name": "multer",
-          "dependency": "multer",
-          "title": "multer vulnerable to Denial of Service via a pending asynchronous fileFilter after request teardown",
-          "url": "https://github.com/advisories/GHSA-q7qp-rjg7-q26m",
-          "severity": "high",
-          "cwe": [
-            "CWE-248",
-            "CWE-404"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": ">=2.0.0 <2.5.0"
-        }
-      ],
-      "effects": [],
-      "range": "2.0.0 - 2.4.0",
-      "nodes": [
-        "node_modules/multer"
-      ],
-      "fixAvailable": true
-    },
     "node-gyp": {
       "name": "node-gyp",
       "severity": "high",
       "isDirect": false,
       "via": [
-        "glob",
         "make-fetch-happen",
-        "make-fetch-happen",
-        "rimraf",
         "tar"
       ],
       "effects": [
-        "libxmljs2",
         "sqlite3"
       ],
-      "range": "<=11.5.0",
+      "range": "<=10.3.1",
       "nodes": [
-        "node_modules/node-gyp",
         "node_modules/sqlite3/node_modules/node-gyp"
       ],
       "fixAvailable": {
@@ -2094,46 +751,6 @@
       ],
       "fixAvailable": false
     },
-    "nyc": {
-      "name": "nyc",
-      "severity": "moderate",
-      "isDirect": true,
-      "via": [
-        "glob",
-        "istanbul-lib-processinfo",
-        "rimraf",
-        "spawn-wrap",
-        "test-exclude"
-      ],
-      "effects": [
-        "@istanbuljs/nyc-config-typescript"
-      ],
-      "range": "*",
-      "nodes": [
-        "node_modules/nyc"
-      ],
-      "fixAvailable": {
-        "name": "nyc",
-        "version": "3.1.0",
-        "isSemVerMajor": true
-      }
-    },
-    "pac-proxy-agent": {
-      "name": "pac-proxy-agent",
-      "severity": "high",
-      "isDirect": false,
-      "via": [
-        "get-uri"
-      ],
-      "effects": [
-        "proxy-agent"
-      ],
-      "range": "6.0.0 - 9.1.0",
-      "nodes": [
-        "node_modules/pac-proxy-agent"
-      ],
-      "fixAvailable": true
-    },
     "pdfkit": {
       "name": "pdfkit",
       "severity": "critical",
@@ -2149,139 +766,6 @@
       "fixAvailable": {
         "name": "pdfkit",
         "version": "0.21.0",
-        "isSemVerMajor": true
-      }
-    },
-    "proxy-addr": {
-      "name": "proxy-addr",
-      "severity": "critical",
-      "isDirect": false,
-      "via": [
-        {
-          "source": 1241210,
-          "name": "proxy-addr",
-          "dependency": "proxy-addr",
-          "title": "proxy-addr vulnerable to IP spoofing via IPv4-mapped IPv6 trust subnet",
-          "url": "https://github.com/advisories/GHSA-jqcg-44mw-7w3h",
-          "severity": "critical",
-          "cwe": [
-            "CWE-290",
-            "CWE-348",
-            "CWE-697"
-          ],
-          "cvss": {
-            "score": 9.1,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
-          },
-          "range": ">=1.1.0 <2.0.8"
-        }
-      ],
-      "effects": [],
-      "range": "1.1.0 - 2.0.7",
-      "nodes": [
-        "node_modules/proxy-addr"
-      ],
-      "fixAvailable": true
-    },
-    "proxy-agent": {
-      "name": "proxy-agent",
-      "severity": "high",
-      "isDirect": true,
-      "via": [
-        "pac-proxy-agent"
-      ],
-      "effects": [],
-      "range": "6.0.0 - 8.0.2",
-      "nodes": [
-        "node_modules/proxy-agent"
-      ],
-      "fixAvailable": true
-    },
-    "qs": {
-      "name": "qs",
-      "severity": "moderate",
-      "isDirect": false,
-      "via": [
-        {
-          "source": 1158506,
-          "name": "qs",
-          "dependency": "qs",
-          "title": "qs array-limit bypass via bracket-key comma parsing",
-          "url": "https://github.com/advisories/GHSA-x5fp-wj9c-mxmx",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-770"
-          ],
-          "cvss": {
-            "score": 3.7,
-            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
-          },
-          "range": ">=6.14.2 <=6.15.3"
-        },
-        {
-          "source": 1158507,
-          "name": "qs",
-          "dependency": "qs",
-          "title": "qs: Denial of Service via Attacker Controlled isBuffer",
-          "url": "https://github.com/advisories/GHSA-4mjr-xmp4-gh2g",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-248",
-            "CWE-703"
-          ],
-          "cvss": {
-            "score": 5.3,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
-          },
-          "range": ">=2.2.5 <6.16.0"
-        },
-        {
-          "source": 1243687,
-          "name": "qs",
-          "dependency": "qs",
-          "title": "qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)",
-          "url": "https://github.com/advisories/GHSA-6pq8-jhm2-2vcw",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-248",
-            "CWE-704"
-          ],
-          "cvss": {
-            "score": 5.3,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
-          },
-          "range": ">=6.7.0 <=6.16.0"
-        }
-      ],
-      "effects": [],
-      "range": "2.2.5 - 6.16.0",
-      "nodes": [
-        "node_modules/qs"
-      ],
-      "fixAvailable": true
-    },
-    "rimraf": {
-      "name": "rimraf",
-      "severity": "moderate",
-      "isDirect": false,
-      "via": [
-        "glob"
-      ],
-      "effects": [
-        "@npmcli/move-file",
-        "cacache",
-        "istanbul-lib-processinfo",
-        "node-gyp",
-        "nyc",
-        "spawn-wrap"
-      ],
-      "range": "2.3.0 - 3.0.2 || 4.2.0 - 6.1.3",
-      "nodes": [
-        "node_modules/rimraf"
-      ],
-      "fixAvailable": {
-        "name": "nyc",
-        "version": "3.1.0",
         "isSemVerMajor": true
       }
     },
@@ -2451,10 +935,27 @@
           },
           "range": "<2.18.0"
         },
+        {
+          "source": 1254540,
+          "name": "sanitize-html",
+          "dependency": "sanitize-html",
+          "title": "sanitize-html: SMIL attributeName extra-colon bypass (e.g. \"xlink:href:x\") allows javascript: URI injection (XSS); incomplete fix of GHSA-374f-7chj-9948",
+          "url": "https://github.com/advisories/GHSA-8g6g-w2rq-xcmc",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-79"
+          ],
+          "cvss": {
+            "score": 4.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N"
+          },
+          "range": "<2.18.2"
+        },
+        "htmlparser2",
         "lodash"
       ],
       "effects": [],
-      "range": "<=2.17.7",
+      "range": "<=2.18.1",
       "nodes": [
         "node_modules/sanitize-html"
       ],
@@ -2463,80 +964,6 @@
         "version": "2.19.0",
         "isSemVerMajor": true
       }
-    },
-    "semver": {
-      "name": "semver",
-      "severity": "moderate",
-      "isDirect": true,
-      "via": [
-        {
-          "source": 1253088,
-          "name": "semver",
-          "dependency": "semver",
-          "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
-          "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-400",
-            "CWE-770"
-          ],
-          "cvss": {
-            "score": 6.2,
-            "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": ">=7.0.0 <7.8.6"
-        },
-        {
-          "source": 1253089,
-          "name": "semver",
-          "dependency": "semver",
-          "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
-          "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-400",
-            "CWE-770"
-          ],
-          "cvss": {
-            "score": 6.2,
-            "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": ">=6.0.0 <6.3.2"
-        },
-        {
-          "source": 1253090,
-          "name": "semver",
-          "dependency": "semver",
-          "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
-          "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-400",
-            "CWE-770"
-          ],
-          "cvss": {
-            "score": 6.2,
-            "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": "<5.7.3"
-        }
-      ],
-      "effects": [],
-      "range": "<=5.7.2 || 6.0.0 - 6.3.1 || 7.0.0 - 7.8.5",
-      "nodes": [
-        "node_modules/@babel/core/node_modules/semver",
-        "node_modules/@babel/helper-compilation-targets/node_modules/semver",
-        "node_modules/caching-transform/node_modules/semver",
-        "node_modules/eslint-plugin-react/node_modules/semver",
-        "node_modules/find-cache-dir/node_modules/semver",
-        "node_modules/istanbul-lib-instrument/node_modules/semver",
-        "node_modules/node-exports-info/node_modules/semver",
-        "node_modules/nyc/node_modules/semver",
-        "node_modules/read-pkg/node_modules/semver",
-        "node_modules/semver",
-        "node_modules/spawn-wrap/node_modules/semver"
-      ],
-      "fixAvailable": true
     },
     "sequelize": {
       "name": "sequelize",
@@ -2553,40 +980,6 @@
       "fixAvailable": {
         "name": "sequelize",
         "version": "3.30.0",
-        "isSemVerMajor": true
-      }
-    },
-    "socket.io-adapter": {
-      "name": "socket.io-adapter",
-      "severity": "high",
-      "isDirect": false,
-      "via": [
-        "ws"
-      ],
-      "effects": [],
-      "range": "2.5.2 - 2.5.8",
-      "nodes": [
-        "node_modules/socket.io-adapter"
-      ],
-      "fixAvailable": true
-    },
-    "spawn-wrap": {
-      "name": "spawn-wrap",
-      "severity": "moderate",
-      "isDirect": false,
-      "via": [
-        "rimraf"
-      ],
-      "effects": [
-        "nyc"
-      ],
-      "range": "0.0.1 - 2.0.0",
-      "nodes": [
-        "node_modules/spawn-wrap"
-      ],
-      "fixAvailable": {
-        "name": "nyc",
-        "version": "3.1.0",
         "isSemVerMajor": true
       }
     },
@@ -2811,24 +1204,6 @@
           "range": "<=7.5.20"
         },
         {
-          "source": 1251052,
-          "name": "tar",
-          "dependency": "tar",
-          "title": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance)",
-          "url": "https://github.com/advisories/GHSA-25mm-r35j-6hgm",
-          "severity": "high",
-          "cwe": [
-            "CWE-667",
-            "CWE-696",
-            "CWE-911"
-          ],
-          "cvss": {
-            "score": 0,
-            "vectorString": null
-          },
-          "range": ">=7.5.22 <8.0.0"
-        },
-        {
           "source": 1251100,
           "name": "tar",
           "dependency": "tar",
@@ -2844,22 +1219,6 @@
             "vectorString": null
           },
           "range": "<8.0.0"
-        },
-        {
-          "source": 1251101,
-          "name": "tar",
-          "dependency": "tar",
-          "title": "node-tar: Symlink linkpath containment bypass via entry paths ending in '/.'",
-          "url": "https://github.com/advisories/GHSA-jmj2-9c5q-vw73",
-          "severity": "high",
-          "cwe": [
-            "CWE-22"
-          ],
-          "cvss": {
-            "score": 0,
-            "vectorString": null
-          },
-          "range": ">=7.5.5 <8.0.0"
         },
         {
           "source": 1251102,
@@ -2896,73 +1255,6 @@
           "range": "<8.0.0"
         },
         {
-          "source": 1251104,
-          "name": "tar",
-          "dependency": "tar",
-          "title": "node-tar: Nested symlink target can escape node-tar extraction root",
-          "url": "https://github.com/advisories/GHSA-6wwr-g865-f46r",
-          "severity": "high",
-          "cwe": [
-            "CWE-59"
-          ],
-          "cvss": {
-            "score": 0,
-            "vectorString": null
-          },
-          "range": ">=7.5.22 <8.0.0"
-        },
-        {
-          "source": 1251105,
-          "name": "tar",
-          "dependency": "tar",
-          "title": "node-tar: Symlink target escapes the extraction directory through an in-archive symlink chain",
-          "url": "https://github.com/advisories/GHSA-4pf9-5fpx-xmr6",
-          "severity": "high",
-          "cwe": [
-            "CWE-22",
-            "CWE-59"
-          ],
-          "cvss": {
-            "score": 0,
-            "vectorString": null
-          },
-          "range": ">=7.5.5 <8.0.0"
-        },
-        {
-          "source": 1251106,
-          "name": "tar",
-          "dependency": "tar",
-          "title": "node-tar: Symlink containment bypass via chained symlinks lets tar.x() create links that resolve outside the extraction directory (regression since 7.5.5)",
-          "url": "https://github.com/advisories/GHSA-3wwj-8j6r-q339",
-          "severity": "high",
-          "cwe": [
-            "CWE-22",
-            "CWE-59"
-          ],
-          "cvss": {
-            "score": 0,
-            "vectorString": null
-          },
-          "range": ">=7.5.5 <8.0.0"
-        },
-        {
-          "source": 1251107,
-          "name": "tar",
-          "dependency": "tar",
-          "title": "node-tar async extraction deadlocks permanently when an entry's linkpath is a hierarchical relative of its own path",
-          "url": "https://github.com/advisories/GHSA-98v3-7xjr-fg83",
-          "severity": "high",
-          "cwe": [
-            "CWE-667",
-            "CWE-833"
-          ],
-          "cvss": {
-            "score": 0,
-            "vectorString": null
-          },
-          "range": ">=7.5.22 <8.0.0"
-        },
-        {
           "source": 1251110,
           "name": "tar",
           "dependency": "tar",
@@ -2979,23 +1271,6 @@
           "range": "<8.0.0"
         },
         {
-          "source": 1251111,
-          "name": "tar",
-          "dependency": "tar",
-          "title": "node-tar parses PAX extended headers by newline-splitting instead of length-delimiting, causing record dropping and forged-field injection",
-          "url": "https://github.com/advisories/GHSA-rgjp-p5j7-w36x",
-          "severity": "high",
-          "cwe": [
-            "CWE-20",
-            "CWE-436"
-          ],
-          "cvss": {
-            "score": 0,
-            "vectorString": null
-          },
-          "range": ">=7.5.0 <8.0.0"
-        },
-        {
           "source": 1251112,
           "name": "tar",
           "dependency": "tar",
@@ -3010,22 +1285,6 @@
             "vectorString": null
           },
           "range": "<8.0.0"
-        },
-        {
-          "source": 1251113,
-          "name": "tar",
-          "dependency": "tar",
-          "title": "node-tar: ReadEntry pending PAX size reapplication permits metadata-body file smuggling ",
-          "url": "https://github.com/advisories/GHSA-p96f-8xj2-g85p",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-436"
-          ],
-          "cvss": {
-            "score": 0,
-            "vectorString": null
-          },
-          "range": ">=7.0.0 <8.0.0"
         },
         {
           "source": 1251114,
@@ -3080,39 +1339,6 @@
           "range": "<8.0.2"
         },
         {
-          "source": 1251117,
-          "name": "tar",
-          "dependency": "tar",
-          "title": "node-tar crashes the process with an uncaught exception on a 4-byte zstd magic header when the Node runtime lacks native zstd",
-          "url": "https://github.com/advisories/GHSA-72fp-85cc-g945",
-          "severity": "high",
-          "cwe": [
-            "CWE-248",
-            "CWE-755"
-          ],
-          "cvss": {
-            "score": 0,
-            "vectorString": null
-          },
-          "range": ">=7.5.22 <8.0.0"
-        },
-        {
-          "source": 1251118,
-          "name": "tar",
-          "dependency": "tar",
-          "title": "node-tar: Non-finite PAX size (Infinity) bypasses validation, causing extraction entry loss and an uncaught exception when re-packing",
-          "url": "https://github.com/advisories/GHSA-ph3c-p786-j4rp",
-          "severity": "high",
-          "cwe": [
-            "CWE-1284"
-          ],
-          "cvss": {
-            "score": 0,
-            "vectorString": null
-          },
-          "range": ">=7.0.0 <7.5.24"
-        },
-        {
           "source": 1251319,
           "name": "tar",
           "dependency": "tar",
@@ -3137,22 +1363,6 @@
           "severity": "high",
           "cwe": [
             "CWE-409",
-            "CWE-770"
-          ],
-          "cvss": {
-            "score": 0,
-            "vectorString": null
-          },
-          "range": "<8.0.0"
-        },
-        {
-          "source": 1251643,
-          "name": "tar",
-          "dependency": "tar",
-          "title": "node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio",
-          "url": "https://github.com/advisories/GHSA-9239-v992-p74f",
-          "severity": "high",
-          "cwe": [
             "CWE-770"
           ],
           "cvss": {
@@ -3194,6 +1404,22 @@
             "vectorString": null
           },
           "range": "<8.0.0"
+        },
+        {
+          "source": 1253684,
+          "name": "tar",
+          "dependency": "tar",
+          "title": "node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio",
+          "url": "https://github.com/advisories/GHSA-9239-v992-p74f",
+          "severity": "high",
+          "cwe": [
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<8.0.0"
         }
       ],
       "effects": [
@@ -3203,327 +1429,13 @@
       ],
       "range": "<=8.0.1",
       "nodes": [
-        "node_modules/sqlite3/node_modules/tar",
-        "node_modules/tar"
+        "node_modules/sqlite3/node_modules/tar"
       ],
       "fixAvailable": {
         "name": "sqlite3",
         "version": "6.0.1",
         "isSemVerMajor": true
       }
-    },
-    "test-exclude": {
-      "name": "test-exclude",
-      "severity": "moderate",
-      "isDirect": false,
-      "via": [
-        "glob"
-      ],
-      "effects": [
-        "nyc"
-      ],
-      "range": ">=5.2.0",
-      "nodes": [
-        "node_modules/test-exclude"
-      ],
-      "fixAvailable": {
-        "name": "nyc",
-        "version": "3.1.0",
-        "isSemVerMajor": true
-      }
-    },
-    "typescript-eslint": {
-      "name": "typescript-eslint",
-      "severity": "moderate",
-      "isDirect": true,
-      "via": [
-        "@typescript-eslint/eslint-plugin",
-        "@typescript-eslint/parser",
-        "@typescript-eslint/typescript-estree",
-        "@typescript-eslint/utils"
-      ],
-      "effects": [],
-      "range": "<=8.72.2",
-      "nodes": [
-        "node_modules/typescript-eslint"
-      ],
-      "fixAvailable": true
-    },
-    "undici": {
-      "name": "undici",
-      "severity": "high",
-      "isDirect": false,
-      "via": [
-        "@fastify/busboy",
-        {
-          "source": 1112496,
-          "name": "undici",
-          "dependency": "undici",
-          "title": "Undici has an unbounded decompression chain in HTTP responses on Node.js Fetch API via Content-Encoding leads to resource exhaustion",
-          "url": "https://github.com/advisories/GHSA-g9mf-h72j-4rw9",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-770"
-          ],
-          "cvss": {
-            "score": 5.9,
-            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": "<6.23.0"
-        },
-        {
-          "source": 1114594,
-          "name": "undici",
-          "dependency": "undici",
-          "title": "Undici has an HTTP Request/Response Smuggling issue",
-          "url": "https://github.com/advisories/GHSA-2mjp-6q6p-2qxm",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-444"
-          ],
-          "cvss": {
-            "score": 6.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L"
-          },
-          "range": "<6.24.0"
-        },
-        {
-          "source": 1114638,
-          "name": "undici",
-          "dependency": "undici",
-          "title": "Undici has Unbounded Memory Consumption in WebSocket permessage-deflate Decompression",
-          "url": "https://github.com/advisories/GHSA-vrm6-8vpv-qv8q",
-          "severity": "high",
-          "cwe": [
-            "CWE-409"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": "<6.24.0"
-        },
-        {
-          "source": 1114640,
-          "name": "undici",
-          "dependency": "undici",
-          "title": "Undici has Unhandled Exception in WebSocket Client Due to Invalid server_max_window_bits Validation",
-          "url": "https://github.com/advisories/GHSA-v9p9-hfj2-hcw8",
-          "severity": "high",
-          "cwe": [
-            "CWE-248"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": "<6.24.0"
-        },
-        {
-          "source": 1114642,
-          "name": "undici",
-          "dependency": "undici",
-          "title": "Undici has CRLF Injection in undici via `upgrade` option",
-          "url": "https://github.com/advisories/GHSA-4992-7rv2-5pvq",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-93"
-          ],
-          "cvss": {
-            "score": 4.6,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:L/I:L/A:N"
-          },
-          "range": "<6.24.0"
-        },
-        {
-          "source": 1121242,
-          "name": "undici",
-          "dependency": "undici",
-          "title": "undici vulnerable to HTTP header injection via Set-Cookie percent-decoding",
-          "url": "https://github.com/advisories/GHSA-p88m-4jfj-68fv",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-93"
-          ],
-          "cvss": {
-            "score": 5.9,
-            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N"
-          },
-          "range": "<6.27.0"
-        },
-        {
-          "source": 1121255,
-          "name": "undici",
-          "dependency": "undici",
-          "title": "undici vulnerable to Set-Cookie SameSite attribute downgrade via permissive substring matching",
-          "url": "https://github.com/advisories/GHSA-g8m3-5g58-fq7m",
-          "severity": "low",
-          "cwe": [
-            "CWE-183"
-          ],
-          "cvss": {
-            "score": 3.7,
-            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
-          },
-          "range": "<6.27.0"
-        },
-        {
-          "source": 1130716,
-          "name": "undici",
-          "dependency": "undici",
-          "title": "undici vulnerable to downstream response desynchronization via retry interceptor",
-          "url": "https://github.com/advisories/GHSA-8xcm-r25x-g524",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-444"
-          ],
-          "cvss": {
-            "score": 4.8,
-            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
-          },
-          "range": "<6.28.0"
-        },
-        {
-          "source": 1130727,
-          "name": "undici",
-          "dependency": "undici",
-          "title": "undici vulnerable to CRLF Injection via blob-like body 'type' property",
-          "url": "https://github.com/advisories/GHSA-m8rv-5g2x-5cg5",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-93"
-          ],
-          "cvss": {
-            "score": 4.2,
-            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N"
-          },
-          "range": "<6.28.0"
-        },
-        {
-          "source": 1130732,
-          "name": "undici",
-          "dependency": "undici",
-          "title": "undici vulnerable to cookie attribute injection via unsanitized domain and unparsed setCookie fields",
-          "url": "https://github.com/advisories/GHSA-v3r7-h72x-cjcm",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-74"
-          ],
-          "cvss": {
-            "score": 4.8,
-            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
-          },
-          "range": "<6.28.0"
-        },
-        {
-          "source": 1137243,
-          "name": "undici",
-          "dependency": "undici",
-          "title": "undici vulnerable to HTTP response queue poisoning via keep-alive socket reuse",
-          "url": "https://github.com/advisories/GHSA-35p6-xmwp-9g52",
-          "severity": "low",
-          "cwe": [
-            "CWE-367"
-          ],
-          "cvss": {
-            "score": 3.7,
-            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
-          },
-          "range": "<6.27.0"
-        },
-        {
-          "source": 1240039,
-          "name": "undici",
-          "dependency": "undici",
-          "title": "undici vulnerable to downstream response splitting via retry interceptor",
-          "url": "https://github.com/advisories/GHSA-r53p-7pc4-xj5r",
-          "severity": "low",
-          "cwe": [
-            "CWE-444"
-          ],
-          "cvss": {
-            "score": 3.7,
-            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
-          },
-          "range": "<6.28.1"
-        },
-        {
-          "source": 1243476,
-          "name": "undici",
-          "dependency": "undici",
-          "title": "undici vulnerable to TLS certificate validation bypass via dropped tls options in Agent",
-          "url": "https://github.com/advisories/GHSA-2m5v-pch6-74hx",
-          "severity": "high",
-          "cwe": [
-            "CWE-295"
-          ],
-          "cvss": {
-            "score": 7.4,
-            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
-          },
-          "range": ">=4.0.0 <6.29.1"
-        },
-        {
-          "source": 1243479,
-          "name": "undici",
-          "dependency": "undici",
-          "title": "undici vulnerable to Denial of Service via TLS 1.2 certificate-changing renegotiation",
-          "url": "https://github.com/advisories/GHSA-qrxm-fqhp-jwvm",
-          "severity": "high",
-          "cwe": [
-            "CWE-248",
-            "CWE-617"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": ">=4.2.1 <6.29.1"
-        },
-        {
-          "source": 1243482,
-          "name": "undici",
-          "dependency": "undici",
-          "title": "undici WebSocket client vulnerable to Denial of Service via unbounded automatic PONG buffering",
-          "url": "https://github.com/advisories/GHSA-9fm3-97px-rjf6",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-400",
-            "CWE-405",
-            "CWE-770"
-          ],
-          "cvss": {
-            "score": 5.9,
-            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": ">=5.15.0 <6.29.1"
-        },
-        {
-          "source": 1244534,
-          "name": "undici",
-          "dependency": "undici",
-          "title": "undici WebSocket client vulnerable to denial of service via fragment count bypass",
-          "url": "https://github.com/advisories/GHSA-vxpw-j846-p89q",
-          "severity": "high",
-          "cwe": [
-            "CWE-400",
-            "CWE-770"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": "<6.27.0"
-        }
-      ],
-      "effects": [
-        "@ai-sdk/provider-utils"
-      ],
-      "range": "<=6.29.0",
-      "nodes": [
-        "node_modules/undici"
-      ],
-      "fixAvailable": true
     },
     "uuid": {
       "name": "uuid",
@@ -3549,7 +1461,6 @@
         }
       ],
       "effects": [
-        "istanbul-lib-processinfo",
         "sequelize"
       ],
       "range": "<11.1.1",
@@ -3561,106 +1472,24 @@
         "version": "3.30.0",
         "isSemVerMajor": true
       }
-    },
-    "ws": {
-      "name": "ws",
-      "severity": "high",
-      "isDirect": false,
-      "via": [
-        {
-          "source": 1251030,
-          "name": "ws",
-          "dependency": "ws",
-          "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
-          "url": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
-          "severity": "high",
-          "cwe": [
-            "CWE-400",
-            "CWE-770"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": ">=8.0.0 <8.23.0"
-        },
-        {
-          "source": 1251031,
-          "name": "ws",
-          "dependency": "ws",
-          "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
-          "url": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
-          "severity": "high",
-          "cwe": [
-            "CWE-400",
-            "CWE-770"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": ">=7.0.0 <7.5.14"
-        }
-      ],
-      "effects": [
-        "engine.io",
-        "engine.io-client",
-        "ethers",
-        "socket.io-adapter"
-      ],
-      "range": "7.0.0 - 7.5.13 || 8.0.0 - 8.22.2",
-      "nodes": [
-        "node_modules/chrome-remote-interface/node_modules/ws",
-        "node_modules/ws"
-      ],
-      "fixAvailable": true
-    },
-    "zod": {
-      "name": "zod",
-      "severity": "high",
-      "isDirect": true,
-      "via": [
-        {
-          "source": 1243066,
-          "name": "zod",
-          "dependency": "zod",
-          "title": "Zod can exhaust memory while validating oversized constrained collections",
-          "url": "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5",
-          "severity": "high",
-          "cwe": [
-            "CWE-770"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": "<4.6.6"
-        }
-      ],
-      "effects": [],
-      "range": "<4.6.6",
-      "nodes": [
-        "node_modules/zod"
-      ],
-      "fixAvailable": true
     }
   },
   "metadata": {
     "vulnerabilities": {
       "info": 0,
       "low": 2,
-      "moderate": 32,
-      "high": 26,
-      "critical": 10,
-      "total": 70
+      "moderate": 9,
+      "high": 8,
+      "critical": 6,
+      "total": 25
     },
     "dependencies": {
-      "prod": 529,
-      "dev": 690,
-      "optional": 169,
+      "prod": 513,
+      "dev": 679,
+      "optional": 166,
       "peer": 0,
       "peerOptional": 0,
-      "total": 1276
+      "total": 1248
     }
   }
 }

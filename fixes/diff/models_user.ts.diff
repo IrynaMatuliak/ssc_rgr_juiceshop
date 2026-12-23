@@ -1,0 +1,11 @@
+--- a/models/user.ts	2026-12-23 13:26:30.944830834 +0200
++++ b/models/user.ts	2026-12-23 13:28:36.073871859 +0200
+@@ -74,7 +74,7 @@
+       password: {
+         type: DataTypes.STRING,
+         set (clearTextPassword) {
+-          this.setDataValue('password', security.hash(clearTextPassword)) // vuln-code-snippet vuln-line weakPasswordChallenge
++          this.setDataValue('password', security.hashPassword(clearTextPassword)) // [РГР-13 FIX F1] scrypt+сіль замість md5
+         }
+       }, // vuln-code-snippet end weakPasswordChallenge
+       role: {
