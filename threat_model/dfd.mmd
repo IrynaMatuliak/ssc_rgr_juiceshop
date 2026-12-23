@@ -1,53 +1,54 @@
----
-config:
-  layout: elk
-  flowchart:
-    curve: linear
-  elk:
-    mergeEdges: false
-    nodePlacementStrategy: BRANDES_KOEPF
-  themeVariables:
-    fontFamily: "Segoe UI, Arial, sans-serif"
-    fontSize: "15px"
----
-flowchart LR
+%%{init: {"flowchart": {"curve": "linear", "htmlLabels": true, "padding": 30, "nodeSpacing": 55, "rankSpacing": 70, "useMaxWidth": false}, "themeVariables": {"fontFamily": "Arial, DejaVu Sans, sans-serif", "fontSize": "15px"}}}%%
+flowchart TB
     user(["Користувач"])
+    admin(["Адміністратор"])
     atk(["Зловмисник"])
 
-    subgraph MD1["Межа довіри: ізольований стенд — Docker, лише 127.0.0.1"]
-      direction LR
-      subgraph MD2["Межа довіри: контейнер застосунку — Node.js / Express"]
-        direction LR
-        api["Вебсервер<br/>Express REST API"]
-        logic["Сервіс автентифікації та криптографії<br/>JWT · хешування · HMAC"]
-        files["Віддача файлів<br/>/ftp · /encryptionkeys"]
-        db[("База даних<br/>SQLite / Sequelize")]
-        keys[("Каталог ключів<br/>encryptionkeys/")]
+    subgraph MD1["Межа довіри 1: ізольований стенд — Docker, лише 127.0.0.1, мережа internal"]
+      direction TB
+      subgraph MD2["Межа довіри 2: контейнер застосунку — Node.js / Express"]
+        direction TB
+        api["P1 Вебсервер  <br/>Express REST API  "]
+        session["P2 Керування сесіями  <br/>JWT · cookie  "]
+        authz["P3 Ролі та авторизація  <br/>isAuthorized · roles  "]
+        crypto["P4 Сервіс криптографії  <br/>хеш пароля · HMAC  <br/>підпис / перевірка JWT  "]
+        coupon["P5 Генерація купонів  <br/>z85 · знижка  "]
+        files["P6 Віддача файлів  <br/>/ftp · /encryptionkeys  "]
+        db[("DS1 База даних  <br/>SQLite / Sequelize  ")]
+        keys[("DS2 Каталог ключів  <br/>encryptionkeys/  <br/>jwt.pub · premium.key  ")]
       end
     end
 
-    user -- "HTTPS запит" --> api
-    api -- "відповідь" --> user
-    api -- "маршрутизація" --> logic
-    logic -- "SQL: хеш пароля / токен" --> db
-    db -- "дані користувача" --> logic
-    logic -- "запит файлу ключа" --> files
-    keys -- "файл ключа" --> files
-    files -- "віддача файлів" --> api
+    user -- "F1 HTTPS запит  " --> api
+    api -- "F2 відповідь  " --> user
+    user -- "F3 логін:  <br/>email + пароль  " --> session
+    session -- "F4 видача /  <br/>перевірка JWT  " --> crypto
+    crypto -- "F5 SQL: пошук  <br/>хеша пароля  " --> db
+    db -- "F6 запис  <br/>користувача  " --> crypto
+    admin -- "F7 дії адмінки  <br/>(JWT admin)  " --> authz
+    authz -- "F8 перевірка  <br/>ролі токена  " --> session
+    api -- "F9 запит купона  " --> coupon
+    coupon -- "F1 HTTPS запит  0" --> api
+    api -- "F1 HTTPS запит  1" --> files
+    keys -- "F1 HTTPS запит  2" --> files
+    files -- "F1 HTTPS запит  3" --> api
 
-    atk -. "витік RSA-ключа через /encryptionkeys (T-02)" .-> files
-    atk -. "підроблений JWT з роллю admin (T-03)" .-> api
+    atk -. "A1: лістинг /encryptionkeys,  <br/>витік premium.key  <br/>(T-02, F2)  " .-> files
+    atk -. "A2: підроблений JWT admin,  <br/>підписаний захардкодженим  <br/>ключем (T-03, F4)  " .-> api
+    atk -. "A3: підроблений z85-купон,  <br/>знижка 80 %  <br/>(T-06, F5)  " .-> coupon
+    atk -. "A4: SQL-ін'єкція,  <br/>витік MD5-хешів  <br/>(T-17, F1)  " .-> db
+    atk -. "A5: токен alg:none / HS256  <br/>(T-09, F7)  " .-> session
 
     classDef entity fill:#ECECEC,stroke:#555555,stroke-width:1px,color:#111111;
     classDef attacker fill:#FBE3E3,stroke:#C0392B,stroke-width:1px,color:#111111;
     classDef proc fill:#E8E8FB,stroke:#5B5BD6,stroke-width:1px,color:#111111;
     classDef store fill:#DDE9FB,stroke:#3B6FB0,stroke-width:1px,color:#111111;
-    class user entity;
+    class user,admin entity;
     class atk attacker;
-    class api,logic,files proc;
+    class api,session,authz,crypto,coupon,files proc;
     class db,keys store;
 
     style MD1 fill:#FFFDF2,stroke:#C9A227,stroke-width:1.5px;
     style MD2 fill:#FFF7DE,stroke:#C9A227,stroke-width:1.5px;
 
-    linkStyle 8,9 stroke:#C0392B,stroke-width:2px;
+    linkStyle 13,14,15,16,17 stroke:#C0392B,stroke-width:2px;
